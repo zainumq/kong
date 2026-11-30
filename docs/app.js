@@ -42,6 +42,14 @@ import {
 } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
+
+// SALE DEPRECATED — 30 Nov 2026, founder decision (KONG V2).
+// The v1 sale contract is deprecated: a security finding in graduate()
+// means the 1 Dec launch is cancelled. Minting and graduation are disabled
+// site-wide; a new sale (KONG V2) is being prepared and will be audited
+// before launch. The old contract has no owner/pause, so this stop is
+// operational (UI + announcement), not on-chain.
+const SALE_DEPRECATED = true;
 const shortAddress = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 const bscscanTx = (hash) => `${BSCSCAN_BASE}/tx/${hash}`;
 const bscscanAddress = (addr) => `${BSCSCAN_BASE}/address/${addr}`;
@@ -444,6 +452,7 @@ async function refreshSaleState() {
 
 /** Which phase the sale is in, derived from on-chain state + local clock. */
 function salePhase() {
+  if (SALE_DEPRECATED) return "deprecated";
   if (sale.graduated) return "graduated";
   if (sale.sharesSold === null) return "loading";
   const now = Math.floor(Date.now() / 1000);
@@ -463,6 +472,7 @@ function renderSaleStatus() {
 
   const phases = {
     loading: ["Loading…", "pill-muted"],
+    deprecated: ["Deprecated — postponed", "pill-bad"],
     upcoming: ["Coming soon", "pill-warn"],
     live: ["Live", "pill-ok"],
     soldout: ["Sold out — graduation pending", "pill-warn"],
@@ -472,7 +482,10 @@ function renderSaleStatus() {
   };
   setPill(pill, phases[phase][0], phases[phase][1]);
 
-  if (phase === "upcoming") {
+  if (phase === "deprecated") {
+    label.textContent = "Sale status";
+    note.textContent = "The 1 December launch is cancelled — this sale contract is deprecated. A new sale (KONG V2) is being prepared and will be audited before launch.";
+  } else if (phase === "upcoming") {
     label.textContent = "Sale opens in";
     note.textContent = `Sale opens ${SALE_START_LABEL}.`;
   } else if (phase === "live") {
@@ -510,7 +523,7 @@ function renderSaleStatus() {
     }
   }
 
-  $("graduate-box").hidden = phase !== "soldout";
+  $("graduate-box").hidden = phase !== "soldout" || SALE_DEPRECATED;
   $("graduated-box").hidden = phase !== "graduated";
   $("refund-window-box").hidden = phase !== "refund";
   $("claim-section").hidden = phase !== "graduated";
@@ -544,6 +557,8 @@ function tickCountdown() {
   const now = Math.floor(Date.now() / 1000);
   if (phase === "upcoming" && sale.saleStart) {
     el.textContent = formatDuration(sale.saleStart - now);
+  } else if (phase === "deprecated") {
+    el.textContent = "Postponed";
   } else if (phase === "live" && sale.saleDeadline) {
     el.textContent = formatDuration(sale.saleDeadline - now);
   } else if (phase === "refund" && sale.refundDeadline) {
@@ -561,6 +576,7 @@ function tickCountdown() {
   // phase string is recomputed; renderSaleStatus only re-renders text).
   const currentPill = $("sale-state-pill").textContent;
   const expected = {
+    deprecated: "Deprecated — postponed",
     upcoming: "Coming soon",
     live: "Live",
     soldout: "Sold out — graduation pending",
@@ -1111,6 +1127,7 @@ async function updateQuote() {
 
 /** The single reason minting is currently blocked, or null if it can proceed. */
 function mintBlockReason() {
+  if (SALE_DEPRECATED) return "This sale is deprecated — minting is disabled. A new sale (KONG V2) is being prepared.";
   if (sale.wiringOk === false) return "Contract configuration mismatch — see the warning above.";
   if (!account) return "Connect your wallet to mint.";
   if (walletChainId !== CHAIN_ID) return "Switch your wallet to BNB Smart Chain (chain 56) to mint.";
@@ -1136,6 +1153,9 @@ function mintBlockReason() {
 }
 
 function renderMintForm() {
+  // Deprecated sale: the whole mint section stays hidden, and the mint
+  // button stays disabled via mintBlockReason() as a second layer.
+  $("mint-section").hidden = SALE_DEPRECATED;
   const phase = salePhase();
   $("mint-not-started").hidden = phase !== "upcoming";
   $("mint-cap-note").hidden = true;
@@ -1315,6 +1335,7 @@ async function approveUsdt() {
 }
 
 async function mintPasses() {
+  if (SALE_DEPRECATED) return; // deprecated sale — minting is disabled site-wide
   if (busy || !account) return;
   setBusy(true);
   clearTxStatus();
@@ -1357,6 +1378,7 @@ async function mintPasses() {
 }
 
 async function graduateSale() {
+  if (SALE_DEPRECATED) return; // never graduate the deprecated v1 contract
   if (busy || !account) return;
   setBusy(true);
   clearTxStatus();
@@ -1565,9 +1587,9 @@ async function init() {
   renderReferral();
   renderPassLists();
 
-  // Pre-sale waitlist: visible only until the sale opens.
+  // Pre-sale waitlist: visible only until the sale opens (never when deprecated).
   const waitlist = document.getElementById("waitlist-section");
-  if (waitlist && Date.now() < SALE_START * 1000) waitlist.hidden = false;
+  if (waitlist && !SALE_DEPRECATED && Date.now() < SALE_START * 1000) waitlist.hidden = false;
 
   // Prefill the referrer from ?ref= (referral links), then validate it.
   const urlRef = readRefFromUrl();

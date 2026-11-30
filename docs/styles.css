@@ -147,6 +147,10 @@ a:hover { text-decoration: underline; }
 .banner-error { border-color: var(--red); background: rgba(248, 113, 113, 0.08); }
 .banner-ok { border-color: var(--green); background: rgba(74, 222, 128, 0.08); }
 
+/* Deprecation banner (30 Nov 2026): block layout, full-width paragraphs. */
+#deprecation-banner { display: block; }
+#deprecation-banner p { margin: 0.5rem 0 0; }
+
 /* Sections */
 
 main { padding-bottom: 3rem; }

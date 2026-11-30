@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="$KONG Mint Pass sale — a 3-tier bonding curve for Agent ID holders on BNB Chain. Mint a pass, claim $KONG after graduation, or get a 100% USDT refund if the sale does not fill." />
-  <meta property="og:title" content="$KONG — Kong Mint Pass Sale" />
-  <meta property="og:description" content="Mint a Kong Pass (1 pass = 1 share). 10,000 shares, 3 tiers, graduation at sell-out — or a 100% USDT refund if the sale does not fill in 30 days. Agent ID holders only." />
+  <meta name="description" content="The $KONG Mint Pass sale is postponed — the v1 sale contract is deprecated after a security finding in its graduation step. A new sale (KONG V2) with the same economics is being prepared and will be independently audited before launch." />
+  <meta property="og:title" content="$KONG — Sale Postponed (KONG V2 coming)" />
+  <meta property="og:description" content="Sale postponed: the v1 $KONG sale contract is deprecated. KONG V2 — same tiers, prices, allocations, referral and refund — is being prepared and will be audited before launch. Do not send funds to the old contract." />
   <meta property="og:image" content="https://zainumq.github.io/kong/kong-pass-tier1.jpg" />
   <meta property="og:url" content="https://zainumq.github.io/kong/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <title>$KONG — Kong Mint Pass Sale</title>
+  <title>$KONG — Sale Postponed (KONG V2 coming)</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
@@ -35,6 +35,14 @@
   </header>
 
   <main class="wrap">
+    <div id="deprecation-banner" class="banner banner-error" role="alert">
+      <strong>⚠ Sale postponed — this contract is deprecated.</strong>
+      <p>The 1 December 2026 launch is cancelled. A security review found a flaw in this sale contract's graduation step: if a liquidity pool already exists at a different price, graduation can lock funds in the contract. <strong>There is no sale running — do not send funds to this contract.</strong></p>
+      <p>A new sale (KONG V2) with the same economics — same tiers, prices, allocations, referral and refund — is being prepared. It will be independently audited before launch.</p>
+      <p>This stop is operational, not on-chain: the old contract has no owner or pause, so it technically remains callable. The mint UI on this page is disabled.</p>
+      <p lang="id"><strong>Penjualan ditunda — kontrak ini deprecated.</strong> Peluncuran 1 Desember 2026 dibatalkan. Review keamanan menemukan celah pada langkah graduation kontrak sale ini: bila pool likuiditas sudah ada dengan harga berbeda, graduation bisa mengunci dana di dalam kontrak. <strong>Tidak ada penjualan yang berlangsung — jangan kirim dana ke kontrak ini.</strong> Sale baru (KONG V2) dengan ekonomi yang sama sedang disiapkan dan akan diaudit independen sebelum peluncuran. Penghentian ini bersifat operasional, bukan on-chain: kontrak lama tidak punya owner/pause sehingga secara teknis masih bisa dipanggil — UI mint di halaman ini sudah dimatikan.</p>
+    </div>
+
     <div id="error-banner" class="banner banner-error" hidden></div>
 
     <div id="network-warning" class="banner banner-warn" hidden>
@@ -46,21 +54,18 @@
     <section class="hero" aria-label="About the sale">
       <img class="hero-img" src="https://zainumq.github.io/kong/kong-pass-tier1.jpg" alt="Kong Mint Pass — Tier 1 Gold artwork: King Kong dressed as a secret agent" width="360" height="360" />
       <div class="intro">
-        <h2 class="hero-title">Mint a pass. Own a share of $KONG.</h2>
+        <h2 class="hero-title">Sale postponed — KONG V2 is coming.</h2>
         <p>
-          Each Mint Pass is one share of the $KONG bonding-curve sale. Buy
-          early for a lower price <em>and</em> more tokens per share. When
-          all 10,000 shares sell, the sale graduates: a PancakeSwap pool
-          opens and passes can be claimed for $KONG.
+          The 1 December launch is cancelled: this sale contract is
+          deprecated after a security review found a flaw in its graduation
+          step. A new sale (KONG V2) with the same economics is being
+          prepared and will be independently audited before launch.
         </p>
         <p class="intro-note">
-          If the sale does not sell out in 30 days, every pass holder gets a
-          <strong>100% USDT refund</strong> — the funds stay in escrow until
-          graduation, so a full refund is always possible.
-        </p>
-        <p class="intro-note">
-          Agent ID holders only. Max 10 passes per wallet. No admin, no
-          owner — the rules are fixed in the contract.
+          <strong>Do not send funds to the old contract.</strong> There is
+          no sale running, and the mint UI on this page is disabled. The
+          stop is operational — the old contract has no owner or pause, so
+          it technically remains callable.
         </p>
       </div>
     </section>
@@ -105,7 +110,7 @@
         <div class="card">
           <h2>48h early access</h2>
           <p class="big-status">Hear about the sale first</p>
-          <p class="card-note">The sale opens 1 December 2026 — badge holders are told first on 30 November, the public announcement follows on 3 December.</p>
+          <p class="card-note">The 1 December launch is postponed — badge holders will hear first when the new sale (KONG V2) opens.</p>
         </div>
       </div>
       <div class="mint-box">
@@ -171,7 +176,7 @@
       <div id="tier-list" class="tier-grid"></div>
     </section>
 
-    <section id="mint-section" aria-label="Mint passes">
+    <section id="mint-section" aria-label="Mint passes" hidden>
       <div class="section-head">
         <h2>Mint passes</h2>
         <span id="agent-id-pill" class="pill pill-muted">Connect your wallet to check your Agent ID.</span>
@@ -279,6 +284,10 @@
 
     <section id="about-section" aria-label="How it works">
       <h2>How it works</h2>
+      <p class="section-note">
+        These steps describe the postponed v1 sale — the same flow will
+        apply to the new sale (KONG V2) once it is audited and launched.
+      </p>
       <ol class="steps">
         <li><strong>Mint</strong> — buy Mint Passes with USDT (1 pass = 1 share, max 10 per wallet). Earlier tiers are cheaper and claim more $KONG.</li>
         <li><strong>Graduation</strong> — when all 10,000 shares sell, 250M $KONG + 80% of the USDT open a PancakeSwap pool (liquidity locked forever), 20% goes to the treasury, and claims open.</li>
