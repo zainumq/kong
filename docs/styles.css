@@ -409,3 +409,19 @@ section h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
 .footer-note { color: var(--faint); }
 
 [hidden] { display: none !important; }
+
+/* Official announcement (30 Nov 2026): full postponement statement. */
+.announcement {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+.announcement h2 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+.announcement-date { color: var(--muted); font-size: 0.85rem; margin: 0 0 1rem; }
+.announcement p { margin: 0 0 0.75rem; }
+.announcement ul { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+.announcement li { margin-bottom: 0.25rem; }
+.announcement-sign { color: var(--muted); margin-bottom: 0; }
