@@ -40,15 +40,15 @@
         </div>
       </div>
       <div class="header-actions">
-        <a class="btn btn-primary" href="./index.html">Mint page</a>
+        <a class="btn btn-primary" href="./index.html">Sale page (V1, deprecated)</a>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <div class="banner banner-error" role="alert">
-      <strong>Sale postponed.</strong>
-      <span>The v1 sale contract is deprecated (1 December launch cancelled — security finding in graduation). A new sale (KONG V2) is being prepared and will be audited before launch. The allocations below describe the v1 token; V2 allocations will be published with the new contracts.</span>
+      <strong>Sale postponed — V1 (deprecated), historical archive.</strong>
+      <span>The v1 sale contract is deprecated (1 December launch cancelled — security finding in graduation). A new sale (KONG V2) is being prepared and will be audited before launch. The allocations below describe the v1 token as a historical record; V2 allocations will be published with the new contracts.</span>
     </div>
 
     <section aria-label="Allocation overview">
@@ -91,7 +91,7 @@
             <td class="num live" data-balance="0x11151065995e0B2B6989038181Dd42902ae28078">…</td>
           </tr>
           <tr>
-            <td><strong>Community — Merkle distributor</strong><br /><span class="muted-text">10M holder airdrop + 20M buyer bonus (cap) + 3M streak pool. Claims open after the graduation snapshot, gas-only, no fee. Funded before the sale opens.</span></td>
+            <td><strong>Community — Merkle distributor</strong><br /><span class="muted-text">10M holder airdrop + 20M buyer bonus (cap) + 3M streak pool. Claims would have opened after the graduation snapshot, gas-only, no fee. Funded 23 Nov 2026 for the cancelled V1 sale — no snapshot was ever taken and nothing was distributed.</span></td>
             <td><a class="addr" href="https://bscscan.com/address/0xdbe15d0566205cdf94288bc983fb72e279278234" target="_blank" rel="noopener">0xdbe1…8234</a><br /><span class="muted-text">KongMerkleDistributor</span></td>
             <td class="num">33,000,000</td>
             <td class="num live" data-balance="DISTRIBUTOR_ADDRESS">…</td>
@@ -121,17 +121,17 @@
         The 50M community allocation is fully accounted for: 33M in the Merkle
         distributor + 10M in the reserve vesting + 7M liquid reserve in the
         builder wallet. Both the distributor and the vesting were deployed and
-        funded before the sale opens (23 Nov 2026).
+        funded 23 Nov 2026 for the cancelled V1 sale.
       </p>
     </section>
 
     <section aria-label="Distribution rules">
       <h2>How the 33M community distribution is calculated</h2>
       <p class="section-note">
-        All three pools pay out of the Merkle distributor above, pro-rata from
-        a snapshot taken at the graduation block — the block where the
-        10,000th share sells and the pool forms. No graduation, no
-        distribution.
+        All three pools would have paid out of the Merkle distributor above,
+        pro-rata from a snapshot taken at the graduation block — the block
+        where the 10,000th share sells and the pool forms. The V1 sale never
+        ran, so no snapshot was taken and nothing was distributed.
       </p>
       <ul class="facts">
         <li><strong>Holder airdrop — 10,000,000 KONG:</strong> split strictly
@@ -174,7 +174,10 @@
         <li><strong>Verification:</strong> KongToken, KongSale, KongMintPass, both vestings, the Merkle distributor and the community vesting are all verified on BscScan and Sourcify.</li>
         <li><strong>Beneficiary:</strong> both vestings and the community reserve benefit the builder wallet (Account 16) — the schedules above are the lock, not the address. The distributor pays the community directly; the builder cannot claim from it.</li>
         <li><strong>Abandoned v2 token:</strong> the deployer wallet also holds 50M of the old v2 $KONG, a buggy token with no market and no value. It is not part of this accounting — the v2 contracts are abandoned and must never be used.</li>
-        <li><strong>If the sale does not graduate:</strong> no airdrop or bonus is paid, the distributor's 33M returns to the community reserve, and pass holders get a 100% USDT refund.</li>
+        <li><strong>The V1 sale never ran:</strong> no graduation snapshot was
+        taken, no airdrop or bonus was paid, and no passes exist to refund.
+        The 33M in the distributor is untouched; what happens to V1
+        allocations under KONG V2 is a founder decision, not decided here.</li>
       </ul>
     </section>
   </main>
@@ -190,8 +193,10 @@
         Nothing here is financial advice or a promise of returns. $KONG has no
         guaranteed value; the initial pool is thin and early sellers can move
         the price fast. Do your own research, and never spend more than you can
-        afford to lose. The only guarantee in the contract is the 100% USDT
-        refund if the sale does not sell out.
+        afford to lose. The cancelled V1 sale's contract promised a 100% USDT
+        refund if the sale did not sell out — the sale never ran, so no passes
+        exist and nothing is refundable. Do not send funds to the deprecated
+        V1 contracts.
       </p>
     </div>
   </footer>

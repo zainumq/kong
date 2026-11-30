@@ -103,16 +103,12 @@ let usdtDecimals = 18;
 // USDT-nya), jadi tidak ada lagi konversi kurs BNB/USDT.
 const priceToUsdt = (price) => Number(ethers.formatUnits(price, 18));
 
-// Status sale (dibaca live dari KongSale — sama seperti halaman mint).
+// Status sale (dibaca live dari KongSale — sama seperti halaman sale).
+// Hanya sharesSold / totalRaised yang dipakai: fase sale V1 deprecated
+// dan tidak ada lagi countdown, klaim, atau refund di halaman ini.
 const sale = {
   sharesSold: null,
   totalRaised: null,
-  graduated: null,
-  saleStart: null,
-  saleDeadline: null,
-  refundDeadline: null,
-  saleActive: null,
-  refundActive: null,
 };
 
 // Status wallet yang terhubung.
@@ -380,45 +376,15 @@ async function refreshSaleState() {
   try {
     const c = await withReadProvider(async (p) => {
       const s = saleContract(p);
-      const [
-        sharesSold,
-        totalRaised,
-        graduated,
-        saleStart,
-        saleDeadline,
-        refundDeadline,
-        saleActive,
-        refundActive,
-      ] = await Promise.all([
+      const [sharesSold, totalRaised] = await Promise.all([
         s.sharesSold(),
         s.totalRaised(),
-        s.graduated(),
-        s.saleStart(),
-        s.saleDeadline(),
-        s.refundDeadline(),
-        s.saleActive(),
-        s.refundActive(),
       ]);
-      return {
-        sharesSold,
-        totalRaised,
-        graduated,
-        saleStart,
-        saleDeadline,
-        refundDeadline,
-        saleActive,
-        refundActive,
-      };
+      return { sharesSold, totalRaised };
     });
     Object.assign(sale, {
       sharesSold: Number(c.sharesSold),
       totalRaised: c.totalRaised,
-      graduated: c.graduated,
-      saleStart: Number(c.saleStart),
-      saleDeadline: Number(c.saleDeadline),
-      refundDeadline: Number(c.refundDeadline),
-      saleActive: c.saleActive,
-      refundActive: c.refundActive,
     });
 
     // Desimal USDT (dibaca sekali; BSC USDT 0x55d398… adalah 18 —
@@ -436,17 +402,13 @@ async function refreshSaleState() {
   renderSaleStatus();
 }
 
-/** Fase sale, diturunkan dari state on-chain + jam lokal. */
+// SALE DEPRECATED — 30 Nov 2026, founder decision (KONG V2).
+// The v1 sale contract is deprecated and the 1 Dec 2026 launch is
+// cancelled. The market page has exactly one phase now: deprecated.
+const SALE_DEPRECATED = true;
+
 function salePhase() {
-  if (sale.graduated) return "graduated";
-  if (sale.sharesSold === null) return "loading";
-  const now = Math.floor(Date.now() / 1000);
-  if (now < sale.saleStart) return "upcoming";
-  if (sale.sharesSold >= MAX_SHARES) return "soldout";
-  if (sale.saleActive) return "live";
-  if (sale.refundActive) return "refund";
-  if (now >= sale.refundDeadline) return "ended";
-  return "live";
+  return "deprecated";
 }
 
 function renderSaleStatus() {
@@ -454,36 +416,16 @@ function renderSaleStatus() {
   const pill = $("sale-state-pill");
   const phases = {
     loading: [t("salePhaseLoading"), "muted"],
-    upcoming: [t("salePhaseUpcoming"), "warn"],
-    live: [t("salePhaseLive"), "ok"],
-    soldout: [t("salePhaseSoldout"), "warn"],
-    graduated: [t("salePhaseGraduated"), "ok"],
-    refund: [t("salePhaseRefund"), "warn"],
-    ended: [t("salePhaseEnded"), "muted"],
+    deprecated: [t("salePhaseDeprecated"), "bad"],
   };
   setPill(pill, phases[phase][0], phases[phase][1]);
 
+  // V1 (deprecated) — historical archive. No countdown: the 1 December
+  // 2026 launch is cancelled and no sale is running.
   const label = $("countdown-label");
   const note = $("countdown-note");
-  if (phase === "upcoming") {
-    label.textContent = t("countdownLabelUpcoming");
-    note.textContent = t("countdownNoteUpcoming", { start: t("saleStartDate") });
-  } else if (phase === "live") {
-    label.textContent = t("countdownLabelLive");
-    note.textContent = t("countdownNoteLive");
-  } else if (phase === "refund") {
-    label.textContent = t("countdownLabelRefund");
-    note.textContent = t("countdownNoteRefund");
-  } else if (phase === "graduated") {
-    label.textContent = t("countdownLabelStatus");
-    note.textContent = t("countdownNoteGraduated");
-  } else if (phase === "soldout") {
-    label.textContent = t("countdownLabelStatus");
-    note.textContent = t("countdownNoteSoldout");
-  } else if (phase === "ended") {
-    label.textContent = t("countdownLabelStatus");
-    note.textContent = t("countdownNoteEnded");
-  }
+  label.textContent = t("countdownLabelDeprecated");
+  note.textContent = t("countdownNoteDeprecated");
 
   if (sale.sharesSold !== null) {
     $("shares-status").textContent = t("sharesStatus", {
@@ -501,82 +443,21 @@ function renderSaleStatus() {
     });
   }
 
-  // Kartu jendela refund.
-  if (phase === "refund") {
-    $("refund-label").textContent = t("countdownLabelRefund");
-    $("refund-note").textContent = t("refundNoteActive");
-  } else if (sale.refundDeadline) {
-    $("refund-label").textContent = t("refundLabel");
-    $("refund-note").textContent = t("refundNote", {
-      date: new Date(sale.refundDeadline * 1000).toLocaleString(numLocale(), {
-        dateStyle: "medium",
-        timeStyle: "short",
-      }),
-    });
-  }
+  // Kartu jendela refund — V1 deprecated: tidak ada jendela refund,
+  // karena sale V1 tidak pernah berjalan dan tidak ada pass yang bisa
+  // di-refund.
+  $("refund-label").textContent = t("refundLabel");
+  $("refund-note").textContent = t("refundNoteDeprecated");
   tickCountdown();
 }
 
-function formatDuration(totalSeconds) {
-  if (totalSeconds <= 0) return t("durationZero");
-  const d = Math.floor(totalSeconds / 86400);
-  const h = Math.floor((totalSeconds % 86400) / 3600);
-  const m = Math.floor((totalSeconds % 3600) / 60);
-  const s = totalSeconds % 60;
-  const parts = [];
-  if (d > 0) parts.push(t("durationDays", { d, n: d }));
-  parts.push(t("durationHours", { h: String(h).padStart(2, "0") }));
-  parts.push(t("durationMin", { m: String(m).padStart(2, "0") }));
-  parts.push(t("durationSec", { s: String(s).padStart(2, "0") }));
-  return parts.join(" ");
-}
+// formatDuration dihapus 30 Nov 2026 (Task 1): tidak ada lagi countdown
+// di halaman ini — sale V1 deprecated, teks status statis.
 
 function tickCountdown() {
-  const el = $("countdown");
-  const refundEl = $("refund-countdown");
-  const phase = salePhase();
-  const now = Math.floor(Date.now() / 1000);
-  if (phase === "upcoming" && sale.saleStart) {
-    el.textContent = formatDuration(sale.saleStart - now);
-  } else if (phase === "live" && sale.saleDeadline) {
-    el.textContent = formatDuration(sale.saleDeadline - now);
-  } else if (phase === "refund" && sale.refundDeadline) {
-    el.textContent = formatDuration(sale.refundDeadline - now);
-  } else if (phase === "graduated") {
-    el.textContent = t("countdownGraduated");
-  } else if (phase === "soldout") {
-    el.textContent = t("countdownSoldout");
-  } else if (phase === "ended") {
-    el.textContent = t("salePhaseEnded");
-  } else {
-    el.textContent = "—";
-  }
-  if (phase === "refund" && sale.refundDeadline) {
-    refundEl.textContent = formatDuration(sale.refundDeadline - now);
-  } else if (sale.refundDeadline) {
-    refundEl.textContent = new Date(
-      sale.refundDeadline * 1000
-    ).toLocaleDateString(numLocale(), { dateStyle: "medium" });
-  } else {
-    refundEl.textContent = "—";
-  }
-  // Render ulang bila fase berubah saat batas waktu terlewati.
-  const currentPill = $("sale-state-pill").textContent;
-  const expected = {
-    upcoming: t("salePhaseUpcoming"),
-    live: t("salePhaseLive"),
-    soldout: t("salePhaseSoldout"),
-    graduated: t("salePhaseGraduated"),
-    refund: t("salePhaseRefund"),
-    ended: t("salePhaseEnded"),
-  }[phase];
-  if (
-    expected &&
-    currentPill !== expected &&
-    currentPill !== t("salePhaseLoading")
-  ) {
-    renderSaleStatus();
-  }
+  // V1 (deprecated): no countdown runs on this page. Static archive text.
+  $("countdown").textContent = t("countdownDeprecated");
+  $("refund-countdown").textContent = "—";
 }
 
 // ---------------------------------------------------------------------------
@@ -2061,8 +1942,8 @@ async function init() {
     applyStaticI18n();
     // Render ulang semua konten dinamis dalam bahasa baru. (Riwayat
     // tx-status / error-banner sengaja dibiarkan — itu log transaksi,
-    // bukan teks antarmuka. renderSaleStatus memanggil tickCountdown
-    // di akhir, jadi countdown ikut ter-render ulang.)
+    // bukan teks antarmuka. renderSaleStatus merender ulang status
+    // arsip V1 di akhir.)
     updateWalletUI();
     renderStaticInfo();
     renderSaleStatus();
@@ -2078,7 +1959,7 @@ async function init() {
   await refreshSaleState();
   await loadListings();
   setInterval(refreshSaleState, SALE_POLL_MS);
-  setInterval(tickCountdown, 1000);
+  // (Tidak ada lagi interval countdown: sale V1 deprecated, teks status statis.)
 
   // Reconnect diam-diam bila wallet sudah pernah diotorisasi (tanpa prompt).
   if (window.ethereum) {

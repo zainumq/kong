@@ -40,7 +40,7 @@ export const I18N = {
     ogDescription:
       "Jual beli Kong Mint Pass (1 pass = 1 share $KONG). Bayar USDT. Floor = harga mint per tier.",
     brandSub: "Jual beli Kong Mint Pass — USDT",
-    mintPageBtn: "← Halaman Mint",
+    mintPageBtn: "← Halaman Sale (V1, deprecated)",
     testnetDemoBtn: "Coba demo testnet",
     langSelectLabel: "Pilih bahasa",
     // -- banner --
@@ -48,53 +48,27 @@ export const I18N = {
     networkWarnText:
       "Wallet Anda tidak di BNB Smart Chain (chain 56). Membeli dan me-listing butuh BSC.",
     switchNetworkBtn: "Pindah ke BSC",
-    notDeployedStrong: "Marketplace belum dibuka.",
+    notDeployedStrong: "Marketplace belum dibuka — sale V1 deprecated.",
     notDeployedText:
-      "Kontrak market belum di-deploy ke mainnet. Deploy dijadwalkan setelah sale dibuka 1 Desember 2026 dan pass pertama ada. Halaman ini sudah siap — listing akan muncul otomatis setelah kontrak aktif.",
+      "Kontrak market belum di-deploy ke mainnet. Sale V1 dibatalkan (peluncuran 1 Desember 2026 dibatalkan, kontrak deprecated) dan tidak ada pass yang pernah ada. Marketplace dibuka kembali hanya bila KONG V2 menghadirkan pass baru — tanggal belum diumumkan.",
     // -- hero --
     heroAria: "Tentang marketplace",
     heroImgAlt: "Kong Mint Pass — artwork Tier 1 Gold: King Kong berpakaian agen rahasia",
     heroTitle: "Jual beli pass, tanpa perantara.",
     heroP1:
-      "Setiap Mint Pass adalah satu share sale $KONG. Di sini pass bisa diperdagangkan sebelum diklaim: bayar dengan USDT, harga tetap, dan dana terbagi otomatis — penjual 94%, royalti 5% ke treasury, fee marketplace 1%.",
+      "Setiap Mint Pass adalah satu share sale $KONG (rencana V1 yang dibatalkan). Bila marketplace dibuka, pass dapat diperdagangkan sebelum diklaim: bayar dengan USDT, harga tetap, dan dana terbagi otomatis — penjual 94%, royalti 5% ke treasury, fee marketplace 1%.",
     heroP2:
-      "Non-custodial: pass tetap di wallet penjual selama ter-listing. Penjual tetap bisa klaim atau refund kapan saja — listing yang pass-nya sudah diklaim otomatis tidak bisa dibeli.",
+      "Non-custodial: pass tetap di wallet penjual selama ter-listing. Dalam rencana V1 yang dibatalkan, penjual tetap bisa klaim atau refund kapan saja — tetapi sale V1 tidak pernah berjalan, jadi tidak ada pass, klaim, atau refund.",
     heroP3:
       "Harga listing tidak boleh di bawah floor tier-nya (sama dengan harga mint): 1 / 1,5 / 2 USDT.",
     // -- status sale --
     saleAria: "Status sale",
-    saleTitle: "Status sale",
+    saleTitle: "Status sale (V1, deprecated)",
     sharesTitle: "Share terjual",
     sharesStatus: "{sold} / {total} share",
     raisedNoteEmpty: "Total terkumpul: —",
-    raisedNote: "Total terkumpul: {amount} (disimpan di escrow sampai graduation)",
-    countdownLabelUpcoming: "Sale dibuka dalam",
-    countdownLabelLive: "Sale berakhir dalam",
-    countdownLabelRefund: "Jendela refund berakhir dalam",
-    countdownLabelStatus: "Status sale",
-    countdownNoteInitial: "Sale dibuka 1 Desember 2026, 00:00 WIB.",
-    countdownNoteUpcoming: "Sale dibuka {start}. Marketplace dibuka setelah pass pertama ada.",
-    saleStartDate: "1 Desember 2026, 00:00 WIB",
-    countdownNoteLive:
-      "Batas graduation: bila semua 10.000 share terjual sebelum ini, sale lulus dan klaim dibuka.",
-    countdownNoteRefund:
-      "Sale tidak terjual habis — pemegang pass bisa refund 100% USDT di halaman mint.",
-    countdownNoteGraduated: "Pool sudah live — pass bisa diklaim menjadi $KONG di halaman mint.",
-    countdownNoteSoldout: "Semua share terjual — graduation membuka pool dan klaim.",
-    countdownNoteEnded: "Sale berakhir tanpa terjual habis dan jendela refund sudah tutup.",
+    raisedNote: "Total terkumpul: {amount} — sale V1 tidak pernah berjalan, tidak ada dana yang terkumpul.",
     refundLabel: "Jendela refund",
-    refundNoteInitial: "Refund 100% hanya dibuka bila sale tidak terjual habis.",
-    refundNote:
-      "Refund 100% hanya dibuka bila sale tidak terjual habis. Jendela refund tutup {date}.",
-    refundNoteActive:
-      "Refund 100% USDT — bakar pass Anda di halaman mint sebelum jendela ini tutup.",
-    countdownGraduated: "Graduated ✓",
-    countdownSoldout: "Terjual habis",
-    durationZero: "0 dtk",
-    durationDays: "{d} hari",
-    durationHours: "{h} jam",
-    durationMin: "{m} mnt",
-    durationSec: "{s} dtk",
     // -- listing (statis) --
     listingsAria: "Listing",
     listingsTitle: "Listing",
@@ -126,7 +100,7 @@ export const I18N = {
       " — penjual bisa mengubah harga atau membatalkan listing kapan saja (biaya gas saja).",
     howClaimVerb: "Klaim / refund",
     howClaimText:
-      " — pemilik bisa klaim (setelah graduation) atau refund (bila sale gagal) kapan saja, bahkan saat pass ter-listing. Listing pass yang sudah dibakar otomatis tidak bisa dibeli.",
+      " — dalam rencana V1 yang dibatalkan, pemilik bisa klaim (setelah graduation) atau refund (bila sale gagal) kapan saja, bahkan saat pass ter-listing. Sale V1 tidak pernah berjalan sehingga tidak ada pass, klaim, atau refund.",
     floorTableTitle: "Floor harga per tier",
     thTier: "Tier",
     thFloorUsdt: "Floor USDT",
@@ -155,19 +129,19 @@ export const I18N = {
     approvalWarnStrong: "Hati-hati approval palsu.",
     approvalWarnText:
       "Hanya approve alamat kontrak market resmi di bawah ini. Jangan pernah approve kontrak lain yang mengatasnamakan marketplace KONG — approval palsu bisa memindahkan pass Anda.",
-    factPassLabel: "KongMintPass:",
-    factSaleLabel: "KongSale:",
+    factPassLabel: "KongMintPass (V1, deprecated):",
+    factSaleLabel: "KongSale (V1, deprecated):",
     factUsdtLabel: "USDT (BSC, 18 desimal):",
     factTreasuryLabel: "Treasury:",
     // -- footer --
     footerMarketLabel: "KongMarket:",
-    footerSaleLabel: "KongSale:",
-    footerPassLabel: "KongMintPass:",
+    footerSaleLabel: "KongSale (V1, deprecated):",
+    footerPassLabel: "KongMintPass (V1, deprecated):",
     footerUsdtLabel: "USDT:",
     footerAbout:
-      "Marketplace $KONG adalah frontend statis tanpa server — semua data dibaca langsung dari BNB Chain. Kontrak market belum di-deploy; halaman ini akan aktif otomatis setelah deploy mainnet.",
+      "Marketplace $KONG adalah frontend statis tanpa server — semua data dibaca langsung dari BNB Chain. Kontrak market belum di-deploy; sale V1 dibatalkan dan halaman ini aktif kembali hanya bila KONG V2 menghadirkan pass baru.",
     footerNote:
-      "Bukan nasihat keuangan. $KONG tidak punya nilai yang dijamin; pasar secondary bisa sepi dan harga bisa bergerak cepat. Satu-satunya jaminan di kontrak adalah refund 100% USDT bila sale tidak terjual habis. Selalu periksa alamat kontrak di wallet sebelum menyetujui transaksi apa pun.",
+      "Bukan nasihat keuangan. $KONG tidak punya nilai yang dijamin; pasar secondary bisa sepi dan harga bisa bergerak cepat. Kontrak sale V1 yang dibatalkan menjanjikan refund 100% USDT bila sale tidak terjual habis — sale tidak pernah berjalan, jadi tidak ada pass dan tidak ada yang bisa di-refund. Jangan kirim dana ke kontrak V1 yang deprecated. Selalu periksa alamat kontrak di wallet sebelum menyetujui transaksi apa pun.",
     // -- wallet / jaringan (JS) --
     walletNotFound:
       "Wallet tidak ditemukan. Pasang MetaMask atau Binance Wallet, lalu muat ulang halaman ini.",
@@ -180,18 +154,17 @@ export const I18N = {
     saleLoadFailed:
       "Tidak bisa membaca status sale dari BNB Chain. Periksa koneksi Anda — halaman mencoba lagi otomatis.",
     salePhaseLoading: "Memuat…",
-    salePhaseUpcoming: "Segera dibuka",
-    salePhaseLive: "Sale aktif",
-    salePhaseSoldout: "Terjual habis — menunggu graduation",
-    salePhaseGraduated: "Graduated",
-    salePhaseRefund: "Jendela refund dibuka",
-    salePhaseEnded: "Berakhir",
+    salePhaseDeprecated: "Deprecated — ditunda",
+    countdownLabelDeprecated: "Status sale",
+    countdownNoteDeprecated:
+      "Peluncuran 1 Desember 2026 dibatalkan — kontrak sale V1 deprecated. Tidak ada penjualan yang berlangsung; jangan kirim dana ke kontrak lama. KONG V2 akan diumumkan terpisah setelah audit independen.",
+    countdownDeprecated: "Ditunda",
+    refundNoteDeprecated: "Tidak ada jendela refund — sale V1 tidak pernah berjalan, jadi tidak ada pass yang bisa di-refund.",
     // -- kurs (JS) --
     // -- listing (JS) --
-    marketNotDeployedNote:
-      "Listing akan muncul di sini setelah kontrak market di-deploy dan ada pass yang di-listing.",
+    marketNotDeployedNote: "Tidak ada listing — sale V1 dibatalkan dan tidak ada pass yang pernah ada.",
     marketNotDeployedEmpty:
-      "Marketplace belum dibuka — kontrak market belum di-deploy ke mainnet. Deploy dijadwalkan setelah sale dibuka 1 Desember 2026 dan pass pertama ada.",
+      "Marketplace belum dibuka — kontrak market belum di-deploy ke mainnet. Sale V1 dibatalkan (peluncuran 1 Desember 2026 dibatalkan, kontrak deprecated) dan tidak ada pass yang pernah ada. Marketplace dibuka kembali hanya bila KONG V2 menghadirkan pass baru.",
     loadingListings: "Memuat listing dari blockchain…",
     listingsLoadFailed: "Listing tidak bisa dimuat: {err} Coba muat ulang dengan tombol di atas.",
     noListings: "Belum ada listing.",
@@ -324,7 +297,7 @@ export const I18N = {
     marketLabel: "KongMarket: ",
     marketNotDeployedLine:
       "KongMarket: belum di-deploy — alamat resmi akan tampil di sini setelah deploy mainnet.",
-    notDeployedShort: "Belum di-deploy",
+    notDeployedShort: "V1 deprecated",
   },
 
   en: {
@@ -335,7 +308,7 @@ export const I18N = {
     ogDescription:
       "Buy and sell Kong Mint Pass (1 pass = 1 $KONG share). Pay in USDT. Floor = mint price per tier.",
     brandSub: "Buy and sell Kong Mint Pass — USDT",
-    mintPageBtn: "← Mint page",
+    mintPageBtn: "← Sale page (V1, deprecated)",
     testnetDemoBtn: "Try the testnet demo",
     langSelectLabel: "Choose language",
     // -- banners --
@@ -343,56 +316,27 @@ export const I18N = {
     networkWarnText:
       "Your wallet is not on BNB Smart Chain (chain 56). Buying and listing require BSC.",
     switchNetworkBtn: "Switch to BSC",
-    notDeployedStrong: "Marketplace not open yet.",
+    notDeployedStrong: "Marketplace not open — V1 sale deprecated.",
     notDeployedText:
-      "The market contract is not deployed to mainnet yet. Deployment is scheduled after the sale opens on 1 December 2026 and the first pass exists. This page is ready — listings will appear automatically once the contract is live.",
+      "The market contract is not deployed to mainnet yet. The V1 sale was cancelled (1 December 2026 launch cancelled, contract deprecated) and no passes ever existed. The marketplace will reopen only if KONG V2 brings new passes — no date announced.",
     // -- hero --
     heroAria: "About the marketplace",
     heroImgAlt: "Kong Mint Pass — Tier 1 Gold artwork: King Kong dressed as a secret agent",
     heroTitle: "Trade passes, no middleman.",
     heroP1:
-      "Every Mint Pass is one share of the $KONG sale. Here passes can be traded before they are claimed: pay in USDT, fixed price, and funds split automatically — seller 94%, royalty 5% to treasury, marketplace fee 1%.",
+      "Every Mint Pass is one share of the $KONG sale (cancelled V1 plan). If the marketplace opens, passes can be traded before they are claimed: pay in USDT, fixed price, and funds split automatically — seller 94%, royalty 5% to treasury, marketplace fee 1%.",
     heroP2:
-      "Non-custodial: the pass stays in the seller's wallet while listed. The seller can still claim or refund at any time — a listing whose pass has been claimed automatically cannot be bought.",
+      "Non-custodial: the pass stays in the seller's wallet while listed. Under the cancelled V1 plan, the seller could still claim or refund at any time — but the V1 sale never ran, so no passes, claims, or refunds exist.",
     heroP3:
       "Listing prices cannot go below the tier floor (same as the mint price): 1 / 1.5 / 2 USDT.",
     // -- sale status --
     saleAria: "Sale status",
-    saleTitle: "Sale status",
+    saleTitle: "Sale status (V1, deprecated)",
     sharesTitle: "Shares sold",
     sharesStatus: "{sold} / {total} shares",
     raisedNoteEmpty: "Total raised: —",
-    raisedNote: "Total raised: {amount} (held in escrow until graduation)",
-    countdownLabelUpcoming: "Sale opens in",
-    countdownLabelLive: "Sale ends in",
-    countdownLabelRefund: "Refund window ends in",
-    countdownLabelStatus: "Sale status",
-    countdownNoteInitial: "Sale opens 1 December 2026, 00:00 WIB.",
-    countdownNoteUpcoming: "Sale opens {start}. The marketplace opens after the first pass exists.",
-    saleStartDate: "1 December 2026, 00:00 WIB",
-    countdownNoteLive:
-      "Graduation deadline: if all 10,000 shares sell before this, the sale graduates and claiming opens.",
-    countdownNoteRefund:
-      "The sale did not sell out — pass holders can refund 100% USDT on the mint page.",
-    countdownNoteGraduated: "The pool is live — passes can be claimed for $KONG on the mint page.",
-    countdownNoteSoldout: "All shares sold — graduation opens the pool and claiming.",
-    countdownNoteEnded: "The sale ended without selling out and the refund window has closed.",
+    raisedNote: "Total raised: {amount} — the V1 sale never ran, so no funds were collected.",
     refundLabel: "Refund window",
-    refundNoteInitial: "The 100% refund only opens if the sale does not sell out.",
-    refundNote:
-      "The 100% refund only opens if the sale does not sell out. The refund window closes {date}.",
-    refundNoteActive:
-      "100% USDT refund — burn your pass on the mint page before this window closes.",
-    countdownGraduated: "Graduated ✓",
-    countdownSoldout: "Sold out",
-    durationZero: "0 sec",
-    durationDays: {
-      one: "{d} day",
-      other: "{d} days",
-    },
-    durationHours: "{h} hr",
-    durationMin: "{m} min",
-    durationSec: "{s} sec",
     // -- listings (static) --
     listingsAria: "Listings",
     listingsTitle: "Listings",
@@ -424,7 +368,7 @@ export const I18N = {
       " — the seller can change the price or cancel the listing at any time (gas only).",
     howClaimVerb: "Claim / refund",
     howClaimText:
-      " — owners can claim (after graduation) or refund (if the sale fails) at any time, even while the pass is listed. A listing whose pass has been burned automatically cannot be bought.",
+      " — under the cancelled V1 plan, owners could claim (after graduation) or refund (if the sale failed) at any time, even while the pass is listed. The V1 sale never ran, so no passes, claims, or refunds exist.",
     floorTableTitle: "Price floor per tier",
     thTier: "Tier",
     thFloorUsdt: "USDT floor",
@@ -453,19 +397,19 @@ export const I18N = {
     approvalWarnStrong: "Beware fake approvals.",
     approvalWarnText:
       "Only approve the official market contract address below. Never approve any other contract claiming to be the KONG marketplace — a fake approval can move your pass.",
-    factPassLabel: "KongMintPass:",
-    factSaleLabel: "KongSale:",
+    factPassLabel: "KongMintPass (V1, deprecated):",
+    factSaleLabel: "KongSale (V1, deprecated):",
     factUsdtLabel: "USDT (BSC, 18 decimals):",
     factTreasuryLabel: "Treasury:",
     // -- footer --
     footerMarketLabel: "KongMarket:",
-    footerSaleLabel: "KongSale:",
-    footerPassLabel: "KongMintPass:",
+    footerSaleLabel: "KongSale (V1, deprecated):",
+    footerPassLabel: "KongMintPass (V1, deprecated):",
     footerUsdtLabel: "USDT:",
     footerAbout:
-      "The $KONG Marketplace is a static frontend with no server — all data is read directly from BNB Chain. The market contract is not deployed yet; this page will activate automatically after the mainnet deploy.",
+      "The $KONG Marketplace is a static frontend with no server — all data is read directly from BNB Chain. The market contract is not deployed yet; the V1 sale was cancelled, and this page will reactivate only if KONG V2 brings new passes.",
     footerNote:
-      "Not financial advice. $KONG has no guaranteed value; the secondary market can be thin and prices can move fast. The only guarantee in the contract is a 100% USDT refund if the sale does not sell out. Always check the contract address in your wallet before approving any transaction.",
+      "Not financial advice. $KONG has no guaranteed value; the secondary market can be thin and prices can move fast. The cancelled V1 sale contract promised a 100% USDT refund if the sale did not sell out — the sale never ran, so no passes exist and nothing is refundable. Do not send funds to the deprecated V1 contracts. Always check the contract address in your wallet before approving any transaction.",
     // -- wallet / network (JS) --
     walletNotFound: "No wallet found. Install MetaMask or Binance Wallet, then reload this page.",
     disconnectBtn: "Disconnect",
@@ -477,18 +421,17 @@ export const I18N = {
     saleLoadFailed:
       "Could not read the sale status from BNB Chain. Check your connection — the page retries automatically.",
     salePhaseLoading: "Loading…",
-    salePhaseUpcoming: "Opening soon",
-    salePhaseLive: "Sale live",
-    salePhaseSoldout: "Sold out — awaiting graduation",
-    salePhaseGraduated: "Graduated",
-    salePhaseRefund: "Refund window open",
-    salePhaseEnded: "Ended",
+    salePhaseDeprecated: "Deprecated — postponed",
+    countdownLabelDeprecated: "Sale status",
+    countdownNoteDeprecated:
+      "The 1 December 2026 launch is cancelled — the v1 sale contract is deprecated. No sale is running; do not send funds to the old contract. KONG V2 will be announced separately after an independent audit.",
+    countdownDeprecated: "Postponed",
+    refundNoteDeprecated: "No refund window — the V1 sale never ran, so no passes exist to refund.",
     // -- rates (JS) --
     // -- listings (JS) --
-    marketNotDeployedNote:
-      "Listings will appear here after the market contract is deployed and passes are listed.",
+    marketNotDeployedNote: "No listings — the V1 sale was cancelled and no passes ever existed.",
     marketNotDeployedEmpty:
-      "The marketplace is not open yet — the market contract is not deployed to mainnet. Deployment is scheduled after the sale opens on 1 December 2026 and the first pass exists.",
+      "The marketplace is not open yet — the market contract is not deployed to mainnet. The V1 sale was cancelled (1 December 2026 launch cancelled, contract deprecated) and no passes ever existed. The marketplace will reopen only if KONG V2 brings new passes.",
     loadingListings: "Loading listings from the blockchain…",
     listingsLoadFailed: "Listings could not be loaded: {err} Try reloading with the button above.",
     noListings: "No listings yet.",
@@ -627,7 +570,7 @@ export const I18N = {
     marketLabel: "KongMarket: ",
     marketNotDeployedLine:
       "KongMarket: not deployed yet — the official address will appear here after the mainnet deploy.",
-    notDeployedShort: "Not deployed",
+    notDeployedShort: "V1 deprecated",
   },
 
   zh: {
@@ -637,53 +580,31 @@ export const I18N = {
       "$KONG 市场——在 BNB Chain 买卖 Kong Mint 通行证。支持 USDT 支付，版税 5% 归财库，市场手续费 1%。非托管：通行证仍在卖家钱包中。",
     ogDescription: "买卖 Kong Mint 通行证（1 个通行证 = 1 份 $KONG）。支持 USDT 支付。底价 = 各等级铸造价。",
     brandSub: "买卖 Kong Mint 通行证——USDT",
-    mintPageBtn: "← 铸造页",
+    mintPageBtn: "← 发售页（V1，已弃用）",
     testnetDemoBtn: "体验测试网演示",
     langSelectLabel: "选择语言",
     // -- 横幅 --
     networkWarnStrong: "网络错误。",
     networkWarnText: "您的钱包不在 BNB 智能链（链 56）。购买和上架需要 BSC。",
     switchNetworkBtn: "切换到 BSC",
-    notDeployedStrong: "市场尚未开放。",
-    notDeployedText: "市场合约尚未部署到主网。计划在发售于 2026 年 12 月 1 日开启且首个通行证出现后部署。本页已就绪——合约上线后挂单将自动出现。",
+    notDeployedStrong: "市场尚未开放——V1 发售已弃用。",
+    notDeployedText: "市场合约尚未部署到主网。V1 发售已取消（2026 年 12 月 1 日发售取消，合约已弃用），且从未存在任何通行证。只有当 KONG V2 带来新的通行证时，市场才会重新开放——日期尚未公布。",
     // -- 主视觉 --
     heroAria: "关于市场",
     heroImgAlt: "Kong Mint 通行证——一级金卡艺术图：化装成特工的金刚",
     heroTitle: "买卖通行证，无需中间人。",
     heroP1:
-      "每个 Mint 通行证就是一份 $KONG 发售份额。在这里，通行证可以在领取前交易：支持 USDT 支付，价格固定，资金自动分配——卖家 94%、版税 5% 归财库、市场手续费 1%。",
-    heroP2: "非托管：挂单期间通行证仍在卖家钱包中。卖家随时仍可领取或退款——通行证已被领取的挂单将自动无法购买。",
+      "每个 Mint 通行证就是一份 $KONG 发售份额（已取消的 V1 计划）。如果市场开放，通行证可在领取前交易：支持 USDT 支付，价格固定，资金自动分配——卖家 94%、版税 5% 归财库、市场手续费 1%。",
+    heroP2: "非托管：挂单期间通行证仍在卖家钱包中。在已取消的 V1 计划中，卖家随时仍可领取或退款——但 V1 发售从未进行，因此不存在通行证、领取或退款。",
     heroP3: "挂单价格不得低于该等级的底价（与铸造价相同）：1 / 1.5 / 2 USDT。",
     // -- 发售状态 --
     saleAria: "发售状态",
-    saleTitle: "发售状态",
+    saleTitle: "发售状态（V1，已弃用）",
     sharesTitle: "已售份额",
     sharesStatus: "{sold} / {total} 份",
     raisedNoteEmpty: "已筹集：—",
-    raisedNote: "已筹集：{amount}（毕业前由托管持有）",
-    countdownLabelUpcoming: "发售开始倒计时",
-    countdownLabelLive: "发售结束倒计时",
-    countdownLabelRefund: "退款窗口关闭倒计时",
-    countdownLabelStatus: "发售状态",
-    countdownNoteInitial: "发售将于 2026 年 12 月 1 日 00:00 WIB 开始。",
-    countdownNoteUpcoming: "发售开始于 {start}。首个通行证出现后市场开放。",
-    saleStartDate: "2026年12月1日 00:00 WIB",
-    countdownNoteLive: "毕业截止：若在此之前全部 10,000 份售罄，发售即毕业并开放领取。",
-    countdownNoteRefund: "发售未售罄——通行证持有者可在铸造页退回 100% USDT。",
-    countdownNoteGraduated: "流动性池已上线——通行证可在铸造页领取 $KONG。",
-    countdownNoteSoldout: "全部份额已售罄——毕业将开放流动性池和领取。",
-    countdownNoteEnded: "发售已结束且未售罄，退款窗口已关闭。",
+    raisedNote: "已筹集：{amount}——V1 发售从未进行，没有募集到资金。",
     refundLabel: "退款窗口",
-    refundNoteInitial: "仅当发售未售罄时才开放 100% 退款。",
-    refundNote: "仅当发售未售罄时才开放 100% 退款。退款窗口将于 {date} 关闭。",
-    refundNoteActive: "100% USDT 退款——请在窗口关闭前于铸造页销毁您的通行证。",
-    countdownGraduated: "已毕业 ✓",
-    countdownSoldout: "已售罄",
-    durationZero: "0 秒",
-    durationDays: "{d} 天",
-    durationHours: "{h} 小时",
-    durationMin: "{m} 分",
-    durationSec: "{s} 秒",
     // -- 挂单（静态） --
     listingsAria: "挂单",
     listingsTitle: "挂单",
@@ -711,7 +632,7 @@ export const I18N = {
     howUpdateVerb: "改价 / 取消",
     howUpdateText: "——卖家可随时改价或取消挂单（仅需 Gas）。",
     howClaimVerb: "领取 / 退款",
-    howClaimText: "——持有者可随时领取（毕业后）或退款（发售失败时），即使通行证正在挂单中。通行证已被销毁的挂单将自动无法购买。",
+    howClaimText: "——在已取消的 V1 计划中，持有者可随时领取（毕业后）或退款（发售失败时），即使通行证正在挂单中。V1 发售从未进行，因此不存在通行证、领取或退款。",
     floorTableTitle: "各等级价格底价",
     thTier: "等级",
     thFloorUsdt: "USDT 底价",
@@ -739,18 +660,18 @@ export const I18N = {
     splitSellerTo: "卖家",
     approvalWarnStrong: "谨防虚假授权。",
     approvalWarnText: "只授权下方官方市场合约地址。切勿授权任何冒充 KONG 市场的其他合约——虚假授权可能转移您的通行证。",
-    factPassLabel: "KongMintPass：",
-    factSaleLabel: "KongSale：",
+    factPassLabel: "KongMintPass（V1，已弃用）：",
+    factSaleLabel: "KongSale（V1，已弃用）：",
     factUsdtLabel: "USDT（BSC，18 位小数）：",
     factTreasuryLabel: "财库：",
     // -- 页脚 --
     footerMarketLabel: "KongMarket：",
-    footerSaleLabel: "KongSale：",
-    footerPassLabel: "KongMintPass：",
+    footerSaleLabel: "KongSale（V1，已弃用）：",
+    footerPassLabel: "KongMintPass（V1，已弃用）：",
     footerUsdtLabel: "USDT：",
-    footerAbout: "$KONG 市场是纯静态前端，没有服务器，所有数据直接从 BNB Chain 读取。市场合约尚未部署；主网部署后本页将自动激活。",
+    footerAbout: "$KONG 市场是纯静态前端，没有服务器，所有数据直接从 BNB Chain 读取。市场合约尚未部署；V1 发售已取消，本页只有在 KONG V2 带来新的通行证时才会重新激活。",
     footerNote:
-      "不构成财务建议。$KONG 没有保底价值；二级市场可能冷清，价格可能快速波动。合约中唯一的保证是：若发售未售罄，可退回 100% USDT。批准任何交易前，请务必在钱包中核对合约地址。",
+      "不构成财务建议。$KONG 没有保底价值；二级市场可能冷清，价格可能快速波动。已取消的 V1 销售合约曾承诺：若发售未售罄可退回 100% USDT——但发售从未进行，因此不存在通行证，也没有任何可退款项。请勿向已弃用的 V1 合约汇款。批准任何交易前，请务必在钱包中核对合约地址。",
     // -- 钱包 / 网络（JS） --
     walletNotFound: "未找到钱包。请安装 MetaMask 或 Binance Wallet，然后重新加载本页。",
     disconnectBtn: "断开连接",
@@ -761,16 +682,16 @@ export const I18N = {
     // -- 发售状态（JS） --
     saleLoadFailed: "无法从 BNB Chain 读取发售状态。请检查网络连接——页面会自动重试。",
     salePhaseLoading: "加载中…",
-    salePhaseUpcoming: "即将开始",
-    salePhaseLive: "发售进行中",
-    salePhaseSoldout: "已售罄——等待毕业",
-    salePhaseGraduated: "已毕业",
-    salePhaseRefund: "退款窗口已开放",
-    salePhaseEnded: "已结束",
+    salePhaseDeprecated: "已弃用——已推迟",
+    countdownLabelDeprecated: "发售状态",
+    countdownNoteDeprecated:
+      "2026年12月1日的发售已取消——V1销售合约已弃用。目前没有发售在进行；请勿向旧合约汇款。KONG V2 将在独立审计后另行公布。",
+    countdownDeprecated: "已推迟",
+    refundNoteDeprecated: "没有退款窗口——V1发售从未进行，不存在可退款的通行证。",
     // -- 汇率（JS） --
     // -- 挂单（JS） --
-    marketNotDeployedNote: "市场合约部署并有通行证上架后，挂单将出现在这里。",
-    marketNotDeployedEmpty: "市场尚未开放——市场合约尚未部署到主网。计划在发售于 2026 年 12 月 1 日开启且首个通行证出现后部署。",
+    marketNotDeployedNote: "暂无挂单——V1 发售已取消，从未存在任何通行证。",
+    marketNotDeployedEmpty: "市场尚未开放——市场合约尚未部署到主网。V1 发售已取消（2026 年 12 月 1 日发售取消，合约已弃用），且从未存在任何通行证。只有当 KONG V2 带来新的通行证时，市场才会重新开放。",
     loadingListings: "正在从区块链加载挂单……",
     listingsLoadFailed: "无法加载挂单：{err} 请使用上方按钮重新加载。",
     noListings: "暂无挂单。",
@@ -882,7 +803,7 @@ export const I18N = {
     // -- 静态信息（JS） --
     marketLabel: "KongMarket：",
     marketNotDeployedLine: "KongMarket：尚未部署——主网部署后官方地址将显示在这里。",
-    notDeployedShort: "未部署",
+    notDeployedShort: "V1已弃用",
   },
 };
 

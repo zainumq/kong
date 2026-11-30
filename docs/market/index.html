@@ -31,7 +31,7 @@
           <option value="en">English</option>
           <option value="zh">中文</option>
         </select>
-        <a class="btn" href="../" data-i18n="mintPageBtn">← Halaman Mint</a>
+        <a class="btn" href="../" data-i18n="mintPageBtn">← Halaman Sale (V1, deprecated)</a>
         <a class="btn" href="../market-testnet/" data-i18n="testnetDemoBtn">Coba demo testnet</a>
         <span id="network-pill" class="pill pill-muted" hidden></span>
         <button id="connect-btn" class="btn btn-primary" type="button" data-i18n="connectBtn">Hubungkan wallet</button>
@@ -50,8 +50,8 @@
     </div>
 
     <div id="not-deployed-banner" class="banner banner-warn" hidden>
-      <strong data-i18n="notDeployedStrong">Marketplace belum dibuka.</strong>
-      <span data-i18n="notDeployedText">Kontrak market belum di-deploy ke mainnet. Deploy dijadwalkan setelah sale dibuka 1 Desember 2026 dan pass pertama ada. Halaman ini sudah siap — listing akan muncul otomatis setelah kontrak aktif.</span>
+      <strong data-i18n="notDeployedStrong">Marketplace belum dibuka — sale V1 deprecated.</strong>
+      <span data-i18n="notDeployedText">Kontrak market belum di-deploy ke mainnet. Sale V1 dibatalkan (peluncuran 1 Desember 2026 dibatalkan, kontrak deprecated) dan tidak ada pass yang pernah ada. Marketplace dibuka kembali hanya bila KONG V2 menghadirkan pass baru — tanggal belum diumumkan.</span>
     </div>
 
     <section class="hero" data-i18n-attr="aria-label:heroAria" aria-label="Tentang marketplace">
@@ -59,15 +59,16 @@
       <div class="intro">
         <h2 class="hero-title" data-i18n="heroTitle">Jual beli pass, tanpa perantara.</h2>
         <p data-i18n="heroP1">
-          Setiap Mint Pass adalah satu share sale $KONG. Di sini pass bisa
-          diperdagangkan sebelum diklaim: bayar dengan USDT, harga
-          tetap, dan dana terbagi otomatis — penjual 94%, royalti 5% ke
-          treasury, fee marketplace 1%.
+          Setiap Mint Pass adalah satu share sale $KONG (rencana V1 yang
+          dibatalkan). Bila marketplace dibuka, pass dapat diperdagangkan
+          sebelum diklaim: bayar dengan USDT, harga tetap, dan dana terbagi
+          otomatis — penjual 94%, royalti 5% ke treasury, fee marketplace 1%.
         </p>
         <p class="intro-note" data-i18n="heroP2">
           Non-custodial: pass tetap di wallet penjual selama ter-listing.
-          Penjual tetap bisa klaim atau refund kapan saja — listing yang
-          pass-nya sudah diklaim otomatis tidak bisa dibeli.
+          Dalam rencana V1 yang dibatalkan, penjual tetap bisa klaim atau
+          refund kapan saja — tetapi sale V1 tidak pernah berjalan, jadi
+          tidak ada pass, klaim, atau refund.
         </p>
         <p class="intro-note" data-i18n="heroP3">
           Harga listing tidak boleh di bawah floor tier-nya (sama dengan
@@ -89,14 +90,14 @@
           <p class="card-note" id="raised-note" data-i18n="raisedNoteEmpty">Total terkumpul: —</p>
         </div>
         <div class="card">
-          <h2 id="countdown-label" data-i18n="countdownLabelLive">Sale berakhir dalam</h2>
-          <p id="countdown" class="big-status">—</p>
-          <p class="card-note" id="countdown-note" data-i18n="countdownNoteInitial">Sale dibuka 1 Desember 2026, 00:00 WIB.</p>
+          <h2 id="countdown-label" data-i18n="countdownLabelDeprecated">Status sale</h2>
+          <p id="countdown" class="big-status">Ditunda</p>
+          <p class="card-note" id="countdown-note" data-i18n="countdownNoteDeprecated">Peluncuran 1 Desember 2026 dibatalkan — kontrak sale V1 deprecated. Tidak ada penjualan yang berlangsung; jangan kirim dana ke kontrak lama. KONG V2 akan diumumkan terpisah setelah audit independen.</p>
         </div>
         <div class="card">
           <h2 id="refund-label" data-i18n="refundLabel">Jendela refund</h2>
           <p id="refund-countdown" class="big-status">—</p>
-          <p class="card-note" id="refund-note" data-i18n="refundNoteInitial">Refund 100% hanya dibuka bila sale tidak terjual habis.</p>
+          <p class="card-note" id="refund-note" data-i18n="refundNoteDeprecated">Tidak ada jendela refund — sale V1 tidak pernah berjalan, jadi tidak ada pass yang bisa di-refund.</p>
         </div>
       </div>
     </section>
@@ -158,7 +159,7 @@
         <li><strong data-i18n="howListVerb">List</strong><span data-i18n="howListText"> — approve kontrak market atas pass Anda, lalu tentukan harga (USDT). Harga tidak boleh di bawah floor tier-nya. Pass tetap di wallet Anda.</span></li>
         <li><strong data-i18n="howBuyVerb">Beli</strong><span data-i18n="howBuyText"> — untuk listing USDT, approve USDT sebesar harga dulu. Dana terbagi otomatis dalam satu transaksi: penjual 94%, royalti 5% ke treasury, fee 1% ditampung di kontrak market. Pembelian dilindungi batas harga maksimum: bila harga listing naik di atas harga yang ditampilkan sebelum transaksi diproses, transaksi dibatalkan otomatis.</span></li>
         <li><strong data-i18n="howUpdateVerb">Ubah / batal</strong><span data-i18n="howUpdateText"> — penjual bisa mengubah harga atau membatalkan listing kapan saja (biaya gas saja).</span></li>
-        <li><strong data-i18n="howClaimVerb">Klaim / refund</strong><span data-i18n="howClaimText"> — pemilik bisa klaim (setelah graduation) atau refund (bila sale gagal) kapan saja, bahkan saat pass ter-listing. Listing pass yang sudah dibakar otomatis tidak bisa dibeli.</span></li>
+        <li><strong data-i18n="howClaimVerb">Klaim / refund</strong><span data-i18n="howClaimText"> — dalam rencana V1 yang dibatalkan, pemilik bisa klaim (setelah graduation) atau refund (bila sale gagal) kapan saja, bahkan saat pass ter-listing. Sale V1 tidak pernah berjalan sehingga tidak ada pass, klaim, atau refund.</span></li>
       </ol>
 
       <h3 data-i18n="floorTableTitle">Floor harga per tier</h3>
@@ -192,8 +193,8 @@
       </div>
       <ul class="facts">
         <li id="market-address-line"><strong>KongMarket:</strong> belum di-deploy</li>
-        <li><strong data-i18n="factPassLabel">KongMintPass:</strong> <a class="mono" href="https://bscscan.com/address/0x615AAaFF423f1005B7bF51e3dEC6BbF5958Af89B" target="_blank" rel="noopener">0x615AAaFF423f1005B7bF51e3dEC6BbF5958Af89B</a></li>
-        <li><strong data-i18n="factSaleLabel">KongSale:</strong> <a class="mono" href="https://bscscan.com/address/0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3" target="_blank" rel="noopener">0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3</a></li>
+        <li><strong data-i18n="factPassLabel">KongMintPass (V1, deprecated):</strong> <a class="mono" href="https://bscscan.com/address/0x615AAaFF423f1005B7bF51e3dEC6BbF5958Af89B" target="_blank" rel="noopener">0x615AAaFF423f1005B7bF51e3dEC6BbF5958Af89B</a></li>
+        <li><strong data-i18n="factSaleLabel">KongSale (V1, deprecated):</strong> <a class="mono" href="https://bscscan.com/address/0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3" target="_blank" rel="noopener">0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3</a></li>
         <li><strong data-i18n="factUsdtLabel">USDT (BSC, 18 desimal):</strong> <a class="mono" href="https://bscscan.com/address/0x55d398326f99059fF775485246999027B3197955" target="_blank" rel="noopener">0x55d398326f99059fF775485246999027B3197955</a></li>
         <li><strong data-i18n="factTreasuryLabel">Treasury:</strong> <a class="mono" href="https://bscscan.com/address/0xed1A29F81a61029089Ad8D641670baD47bDced3A" target="_blank" rel="noopener">0xed1A29F81a61029089Ad8D641670baD47bDced3A</a></li>
       </ul>
@@ -204,21 +205,24 @@
     <div class="wrap">
       <ul class="facts">
         <li><strong data-i18n="footerMarketLabel">KongMarket:</strong> <a class="mono" id="footer-market" href="#" target="_blank" rel="noopener">—</a></li>
-        <li><strong data-i18n="footerSaleLabel">KongSale:</strong> <a class="mono" id="footer-sale" href="#" target="_blank" rel="noopener">—</a></li>
-        <li><strong data-i18n="footerPassLabel">KongMintPass:</strong> <a class="mono" id="footer-pass" href="#" target="_blank" rel="noopener">—</a></li>
+        <li><strong data-i18n="footerSaleLabel">KongSale (V1, deprecated):</strong> <a class="mono" id="footer-sale" href="#" target="_blank" rel="noopener">—</a></li>
+        <li><strong data-i18n="footerPassLabel">KongMintPass (V1, deprecated):</strong> <a class="mono" id="footer-pass" href="#" target="_blank" rel="noopener">—</a></li>
         <li><strong data-i18n="footerUsdtLabel">USDT:</strong> <a class="mono" id="footer-usdt" href="#" target="_blank" rel="noopener">—</a></li>
       </ul>
       <p data-i18n="footerAbout">
         Marketplace $KONG adalah frontend statis tanpa server — semua data
         dibaca langsung dari BNB Chain. Kontrak market belum di-deploy;
-        halaman ini akan aktif otomatis setelah deploy mainnet.
+        sale V1 dibatalkan dan halaman ini aktif kembali hanya bila KONG V2
+        menghadirkan pass baru.
       </p>
       <p class="footer-note" data-i18n="footerNote">
         Bukan nasihat keuangan. $KONG tidak punya nilai yang dijamin; pasar
-        secondary bisa sepi dan harga bisa bergerak cepat. Satu-satunya
-        jaminan di kontrak adalah refund 100% USDT bila sale tidak terjual
-        habis. Selalu periksa alamat kontrak di wallet sebelum menyetujui
-        transaksi apa pun.
+        secondary bisa sepi dan harga bisa bergerak cepat. Kontrak sale V1
+        yang dibatalkan menjanjikan refund 100% USDT bila sale tidak terjual
+        habis — sale tidak pernah berjalan, jadi tidak ada pass dan tidak ada
+        yang bisa di-refund. Jangan kirim dana ke kontrak V1 yang deprecated.
+        Selalu periksa alamat kontrak di wallet sebelum menyetujui transaksi
+        apa pun.
       </p>
     </div>
   </footer>

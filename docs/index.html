@@ -39,8 +39,8 @@
       <strong>⚠ Sale postponed — this contract is deprecated.</strong>
       <p>The 1 December 2026 launch is cancelled. A security review found a flaw in this sale contract's graduation step: if a liquidity pool already exists at a different price, graduation can lock funds in the contract. <strong>There is no sale running — do not send funds to this contract.</strong></p>
       <p>A new sale (KONG V2) with the same economics — same tiers, prices, allocations, referral and refund — is being prepared. It will be independently audited before launch.</p>
-      <p>This stop is operational, not on-chain: the old contract has no owner or pause, so it technically remains callable. The mint UI on this page is disabled.</p>
-      <p lang="id"><strong>Penjualan ditunda — kontrak ini deprecated.</strong> Peluncuran 1 Desember 2026 dibatalkan. Review keamanan menemukan celah pada langkah graduation kontrak sale ini: bila pool likuiditas sudah ada dengan harga berbeda, graduation bisa mengunci dana di dalam kontrak. <strong>Tidak ada penjualan yang berlangsung — jangan kirim dana ke kontrak ini.</strong> Sale baru (KONG V2) dengan ekonomi yang sama sedang disiapkan dan akan diaudit independen sebelum peluncuran. Penghentian ini bersifat operasional, bukan on-chain: kontrak lama tidak punya owner/pause sehingga secara teknis masih bisa dipanggil — UI mint di halaman ini sudah dimatikan.</p>
+      <p>This stop is operational, not on-chain: the old contract has no owner or pause, so it technically remains callable. The mint UI on this page has been removed entirely.</p>
+      <p lang="id"><strong>Penjualan ditunda — kontrak ini deprecated.</strong> Peluncuran 1 Desember 2026 dibatalkan. Review keamanan menemukan celah pada langkah graduation kontrak sale ini: bila pool likuiditas sudah ada dengan harga berbeda, graduation bisa mengunci dana di dalam kontrak. <strong>Tidak ada penjualan yang berlangsung — jangan kirim dana ke kontrak ini.</strong> Sale baru (KONG V2) dengan ekonomi yang sama sedang disiapkan dan akan diaudit independen sebelum peluncuran. Penghentian ini bersifat operasional, bukan on-chain: kontrak lama tidak punya owner/pause sehingga secara teknis masih bisa dipanggil — UI mint di halaman ini sudah dihapus seluruhnya.</p>
     </div>
 
     <section class="announcement" aria-label="Official announcement">
@@ -67,7 +67,7 @@
 
     <div id="network-warning" class="banner banner-warn" hidden>
       <strong>Wrong network.</strong>
-      <span>Your wallet is not on BNB Smart Chain (chain 56). Minting, claiming and refunds need BSC.</span>
+      <span>Your wallet is not on BNB Smart Chain (chain 56). The badge check below needs BSC.</span>
       <button id="switch-network-btn" class="btn btn-small" type="button">Switch to BSC</button>
     </div>
 
@@ -83,49 +83,37 @@
         </p>
         <p class="intro-note">
           <strong>Do not send funds to the old contract.</strong> There is
-          no sale running, and the mint UI on this page is disabled. The
+          no sale running, and the mint UI has been removed from this page. The
           stop is operational — the old contract has no owner or pause, so
           it technically remains callable.
         </p>
       </div>
     </section>
 
-    <section id="waitlist-section" aria-label="Get notified when the sale opens" hidden>
-      <div class="section-head">
-        <h2>Sale opens 1 December 2026 — don't miss it.</h2>
-      </div>
-      <p class="section-note">
-        The sale opens 1 December 2026, 00:00 WIB. 10,000 shares, 3 tiers —
-        Tier 1 (1 USDT, 60,000 KONG per share) sells first. Join the
-        announcement channel and you'll hear about it the moment it opens.
-      </p>
-      <div class="mint-actions">
-        <a class="btn btn-primary" href="https://t.me/KongAlpha01" target="_blank" rel="noopener">Join @KongAlpha01 on Telegram</a>
-        <a class="btn" href="https://x.com/fer_rodrigues06" target="_blank" rel="noopener">Follow on X</a>
-      </div>
-      <p class="muted-text">No email needed. Announcements only — no spam.</p>
-    </section>
-
     <section id="agentquest-section" aria-label="AgentQuest badge holder benefits">
       <div class="section-head">
         <h2>Hold AgentQuest badges? Get more $KONG.</h2>
         <span id="agentquest-pill" class="pill pill-muted">Connect your wallet to check your badges.</span>
+        <span class="pill pill-bad">V1 (deprecated) — archive</span>
       </div>
       <p class="section-note">
         AgentQuest is a free badge collection for Agent ID holders — four
-        soulbound on-chain achievements, free to claim (gas only). Badge
-        holders get three benefits in the $KONG sale:
+        soulbound on-chain achievements, free to claim (gas only). The
+        benefits below were planned for the cancelled V1 sale (1 December
+        2026, cancelled 30 November 2026). No sale is running now; the same
+        economics are intended to be preserved in KONG V2, subject to final
+        specification and verification.
       </p>
       <div class="card-grid">
         <div class="card">
           <h2>10M KONG airdrop</h2>
           <p class="big-status">Proportional to badges</p>
-          <p class="card-note">Hold any AgentQuest badge at graduation and share a 10,000,000 KONG airdrop — the more badges you hold (max 4), the bigger your share.</p>
+          <p class="card-note">Badge holders at V1 graduation would have shared a 10,000,000 KONG airdrop — the more badges held (max 4), the bigger the share. The V1 sale never ran, so no snapshot was taken and nothing was distributed.</p>
         </div>
         <div class="card">
           <h2>+20% buyer bonus</h2>
           <p class="big-status">On your claimable $KONG</p>
-          <p class="card-note">Badge holders who buy shares get 20% extra KONG on top of what their passes claim. Example: 10 Tier 1 shares (600,000 KONG) earn +120,000 KONG.</p>
+          <p class="card-note">Badge holders who bought shares in the cancelled V1 sale would have received 20% extra KONG on top of what their passes claimed. Example: 10 Tier 1 shares (600,000 KONG) would have earned +120,000 KONG. No shares were ever sold.</p>
         </div>
         <div class="card">
           <h2>48h early access</h2>
@@ -137,10 +125,10 @@
         <p id="agentquest-status" class="empty-note">Connect your wallet to see your badges.</p>
         <ul id="agentquest-quests" class="quest-list" hidden></ul>
         <p class="muted-text">
-          Snapshot and distribution happen at graduation, via a Merkle
-          distributor. No airdrop or bonus if the sale does not graduate.
-          Early access is announcement sequencing — the sale contract itself
-          has no allowlist.
+          Snapshot and distribution would have happened at V1 graduation, via
+          a Merkle distributor. The V1 sale never ran and never graduated, so
+          no airdrop or bonus was paid. Early access is announcement
+          sequencing — the sale contract itself has no allowlist.
         </p>
         <div class="mint-actions">
           <a class="btn btn-primary" href="https://zainumq.github.io/agentquest" target="_blank" rel="noopener">Claim your free AgentQuest badges</a>
@@ -153,13 +141,17 @@
       <div class="section-head">
         <h2>Sale status</h2>
         <span id="sale-state-pill" class="pill pill-muted">Loading…</span>
+        <span class="pill pill-bad">V1 (deprecated) — archive</span>
       </div>
+      <p class="section-note">
+        <strong>V1 (deprecated) — historical archive.</strong> The sale
+        scheduled for 1 December 2026, 00:00 WIB was cancelled on
+        30 November 2026. No shares were sold, no funds were collected, and
+        no passes exist. The figures below are live on-chain facts about the
+        deprecated contract. KONG V2 will be announced separately, after an
+        independent audit — no new sale date has been announced.
+      </p>
       <div class="card-grid">
-        <div class="card">
-          <h2 id="countdown-label">Sale opens in</h2>
-          <p id="countdown" class="big-status">—</p>
-          <p class="card-note" id="countdown-note">Sale opens 1 December 2026, 00:00 WIB.</p>
-        </div>
         <div class="card">
           <h2>Shares sold</h2>
           <p id="shares-status" class="big-status">—</p>
@@ -167,159 +159,86 @@
           <p class="card-note" id="raised-note">Total raised: —</p>
         </div>
         <div class="card">
-          <h2>Current tier</h2>
+          <h2>Next tier (V1 plan — archived)</h2>
           <p id="tier-status" class="big-status">—</p>
           <p class="card-note" id="tier-note">Price per share: —</p>
         </div>
       </div>
-      <div id="graduate-box" class="banner banner-warn" hidden>
-        <strong>Sold out — graduation is pending.</strong>
-        <span>All 10,000 shares are sold. Anyone can trigger graduation, which opens the liquidity pool and claims.</span>
-        <button id="graduate-btn" class="btn btn-primary btn-small" type="button">Graduate the sale</button>
-      </div>
-      <div id="graduated-box" class="banner banner-ok" hidden>
-        <strong>Graduated.</strong>
-        <span>The PancakeSwap pool is live and passes can be claimed for $KONG below. Referral rewards can be claimed too.</span>
-      </div>
-      <div id="refund-window-box" class="banner banner-warn" hidden>
-        <strong>Sale ended without selling out — the refund window is open.</strong>
-        <span>Burn your passes for a 100% USDT refund before the window closes.</span>
-      </div>
     </section>
 
     <section id="tiers-section" aria-label="Tiers">
-      <h2>Tiers</h2>
+      <div class="section-head">
+        <h2>Tiers</h2>
+        <span class="pill pill-bad">V1 (deprecated) — archive</span>
+      </div>
       <p class="section-note">
-        Your tier is fixed when you mint — earlier shares cost less and claim
-        more $KONG. A purchase that crosses a tier boundary is priced per share.
+        <strong>V1 (deprecated) — historical archive.</strong> The tiers
+        below are the cancelled V1 plan (sale 1 December 2026, cancelled
+        30 November 2026). No new sale is running and no shares can be
+        bought at these prices. Your tier would have been fixed when you
+        minted — earlier shares cost less and claimed more $KONG. A purchase
+        crossing a tier boundary would have been priced per share.
       </p>
       <div id="tier-list" class="tier-grid"></div>
     </section>
 
-    <section id="mint-section" aria-label="Mint passes" hidden>
-      <div class="section-head">
-        <h2>Mint passes</h2>
-        <span id="agent-id-pill" class="pill pill-muted">Connect your wallet to check your Agent ID.</span>
-      </div>
-      <p class="section-note">
-        Minting needs an Agent ID (.ai name) in the connected wallet, and USDT
-        on BNB Smart Chain. Each mint is a transaction you review and confirm
-        yourself in your wallet.
-      </p>
-
-      <div id="mint-not-started" class="banner banner-warn" hidden>
-        <strong>The sale has not opened yet.</strong>
-        <span>Minting opens 1 December 2026, 00:00 WIB. The countdown above shows the time left.</span>
-      </div>
-      <div id="mint-no-agent-id" class="banner banner-error" hidden>
-        <strong>No Agent ID in this wallet.</strong>
-        <span>Only Agent ID holders can mint. Claim your free .ai name in the Binance app first — minting from this wallet would fail.</span>
-      </div>
-      <div id="mint-cap-note" class="banner banner-warn" hidden></div>
-
-      <div class="mint-box">
-        <div class="mint-row">
-          <label class="mint-label" for="amount-display">Passes to mint</label>
-          <div class="stepper">
-            <button id="amount-minus" class="btn btn-small" type="button" aria-label="Decrease amount">−</button>
-            <span id="amount-display" class="stepper-value">1</span>
-            <button id="amount-plus" class="btn btn-small" type="button" aria-label="Increase amount">+</button>
-          </div>
-          <span id="amount-hint" class="muted-text">Max 10 per wallet.</span>
-        </div>
-
-        <div class="mint-row">
-          <label class="mint-label" for="referrer-input">Referrer <span class="muted-text">(optional)</span></label>
-          <input id="referrer-input" class="text-input mono" type="text" placeholder="0x… (address of the person who referred you)" autocomplete="off" spellcheck="false" />
-        </div>
-        <p id="referrer-note" class="muted-text" hidden></p>
-
-        <div class="quote-box" id="quote-box">
-          <div class="quote-row"><span>You pay</span><strong id="quote-usdt">—</strong></div>
-          <div class="quote-row"><span>You claim after graduation</span><strong id="quote-kong">—</strong></div>
-          <div class="quote-row" id="quote-referral-row" hidden><span>Your referrer earns</span><strong id="quote-referral">—</strong></div>
-          <div class="quote-row muted-row"><span>Your USDT balance</span><span id="usdt-balance">—</span></div>
-          <div class="quote-row muted-row"><span>USDT approved for the sale</span><span id="usdt-allowance">—</span></div>
-        </div>
-
-        <div class="mint-actions">
-          <button id="approve-btn" class="btn btn-primary" type="button" disabled hidden>Approve USDT</button>
-          <button id="mint-btn" class="btn btn-primary" type="button" disabled>Mint</button>
-        </div>
-        <p id="mint-hint" class="muted-text">Connect your wallet to mint.</p>
-      </div>
-      <div id="tx-status" class="tx-status" hidden></div>
-    </section>
-
     <section id="referral-section" aria-label="Referrals">
-      <h2>Referrals</h2>
-      <p class="section-note">
-        Earn <strong>3% of the $KONG your referrals claim</strong> — 1,800 KONG
-        per Tier 1 share, 1,500 per Tier 2, 1,200 per Tier 3. Your link only
-        earns while you hold at least one Mint Pass, and rewards are claimable
-        after graduation.
-      </p>
-      <div class="referral-box">
-        <label class="mint-label" for="referral-link">Your referral link</label>
-        <div class="referral-row">
-          <input id="referral-link" class="text-input mono" type="text" readonly value="Connect your wallet to get your link." />
-          <button id="copy-link-btn" class="btn btn-small" type="button" disabled>Copy</button>
-        </div>
-        <p id="referral-hold-note" class="muted-text">You need to hold at least one Mint Pass for referrals to earn rewards.</p>
-        <div class="quote-box">
-          <div class="quote-row"><span>Rewards earned</span><strong id="referral-earned">—</strong></div>
-          <div class="quote-row"><span>Claimable now</span><strong id="referral-claimable">—</strong></div>
-        </div>
-        <div class="mint-actions">
-          <button id="claim-referral-btn" class="btn btn-primary" type="button" disabled>Claim referral rewards</button>
-        </div>
-        <p id="referral-hint" class="muted-text">Referral rewards can be claimed after graduation.</p>
+      <div class="section-head">
+        <h2>Referrals</h2>
+        <span class="pill pill-bad">V1 (deprecated) — archive</span>
       </div>
+      <p class="section-note">
+        <strong>V1 (deprecated) — historical archive.</strong> The cancelled
+        V1 plan paid referrers <strong>3% of the $KONG their referrals
+        claimed</strong> — 1,800 KONG per Tier 1 share, 1,500 per Tier 2,
+        1,200 per Tier 3. A referral link would only have earned while the
+        referrer held at least one Mint Pass, and rewards would have been
+        claimable after graduation. The V1 sale never ran, so no referral
+        rewards exist and nothing is claimable. No referral link is issued
+        on this page anymore.
+      </p>
     </section>
 
-    <section id="claim-section" aria-label="Claim your KONG" hidden>
+    <section id="claim-refund-archive" aria-label="Claims and refunds (V1 archive)">
       <div class="section-head">
-        <h2>Your passes — claim $KONG</h2>
-        <button id="claim-all-btn" class="btn btn-primary" type="button" disabled>Claim all</button>
+        <h2>Claims &amp; refunds</h2>
+        <span class="pill pill-bad">V1 (deprecated) — archive</span>
       </div>
       <p class="section-note">
-        Claiming burns your pass and sends you its $KONG. Your KONG balance:
-        <strong id="kong-balance">—</strong>
+        <strong>V1 (deprecated) — historical archive, not actionable.</strong>
+        Under the cancelled V1 plan, claiming would have burned a Mint Pass
+        for its $KONG (60,000 / 50,000 / 40,000 by tier) after graduation,
+        and if the sale had not sold out in 30 days, a 14-day refund window
+        would have opened: burn a pass for a 100% USDT refund. The V1 sale
+        never ran, so <strong>no passes exist, nothing can be claimed, and
+        nothing can be refunded</strong>. There is no claim or refund action
+        on this page.
       </p>
-      <div id="pass-list" class="pass-grid"></div>
-    </section>
-
-    <section id="refund-section" aria-label="Refund your passes" hidden>
-      <div class="section-head">
-        <h2>Your passes — refund USDT</h2>
-        <button id="refund-all-btn" class="btn btn-primary" type="button" disabled>Refund all</button>
-      </div>
-      <p class="section-note">
-        The sale did not sell out, so every pass is refundable for 100% of the
-        USDT paid for it. Refunding burns your pass. The window closes
-        <strong id="refund-deadline-label">—</strong>.
-      </p>
-      <div id="refund-list" class="pass-grid"></div>
     </section>
 
     <section id="about-section" aria-label="How it works">
-      <h2>How it works</h2>
+      <div class="section-head">
+        <h2>How it works</h2>
+        <span class="pill pill-bad">V1 (deprecated) — archive</span>
+      </div>
       <p class="section-note">
-        These steps describe the postponed v1 sale — the same flow will
-        apply to the new sale (KONG V2) once it is audited and launched.
+        These steps describe the <strong>cancelled V1 sale plan</strong>
+        (1 December 2026, cancelled 30 November 2026) — the same flow is
+        intended for the new sale (KONG V2) once it is audited and launched.
+        No V1 step below can be performed anymore.
       </p>
       <ol class="steps">
-        <li><strong>Mint</strong> — buy Mint Passes with USDT (1 pass = 1 share, max 10 per wallet). Earlier tiers are cheaper and claim more $KONG.</li>
-        <li><strong>Graduation</strong> — when all 10,000 shares sell, 250M $KONG + 80% of the USDT open a PancakeSwap pool (liquidity locked forever), 20% goes to the treasury, and claims open.</li>
-        <li><strong>Claim</strong> — burn your pass for its $KONG (60,000 / 50,000 / 40,000 by tier). Passes are tradable on the <a href="./market/">KONG marketplace</a> and other secondary markets before that.</li>
-        <li><strong>Refund</strong> — if the sale does not sell out in 30 days, a 14-day refund window opens: burn your pass for a 100% USDT refund.</li>
-        <li><strong>Refer</strong> — share your link and earn 3% of your referrals' claimable $KONG, claimable after graduation.</li>
+        <li><strong>Mint (cancelled plan)</strong> — buyers would have bought Mint Passes with USDT (1 pass = 1 share, max 10 per wallet). Earlier tiers were cheaper and claimed more $KONG.</li>
+        <li><strong>Graduation (cancelled plan)</strong> — when all 10,000 shares sold, 250M $KONG + 80% of the USDT would have opened a PancakeSwap pool (liquidity locked forever), 20% would have gone to the treasury, and claims would have opened.</li>
+        <li><strong>Claim (cancelled plan)</strong> — a pass would have burned for its $KONG (60,000 / 50,000 / 40,000 by tier). Passes would have been tradable on the <a href="./market/">KONG marketplace</a> and other secondary markets before that.</li>
+        <li><strong>Refund (cancelled plan)</strong> — if the sale had not sold out in 30 days, a 14-day refund window would have opened: burn a pass for a 100% USDT refund.</li>
+        <li><strong>Refer (cancelled plan)</strong> — a shared link would have earned 3% of referrals' claimable $KONG, claimable after graduation.</li>
       </ol>
       <ul class="facts">
-        <li><strong>Total supply:</strong> 1,000,000,000 $KONG — 485M sale claims, 250M liquidity, 100M treasury (vested), 100M team (vested), 15M referral pool, 50M community. Every token accounted for, with live on-chain balances: <a href="./allocation.html">see the allocation page</a>.</li>
-        <li><strong>Opening pool price at graduation:</strong> 250M $KONG + 12,600 USDT ≈ $0.0000504 per $KONG (at full sell-out).</li>
-        <li><strong>Admin:</strong> none. No owner, no pause, no upgrade, no withdraw function. The curve, the tiers and the refund rules are immutable.</li>
-        <li><strong>Pass royalty:</strong> 5% to the treasury on secondary sales (ERC-2981).</li>
+        <li><strong>Total supply (V1 token):</strong> 1,000,000,000 $KONG — 485M sale claims, 250M liquidity, 100M treasury (vested), 100M team (vested), 15M referral pool, 50M community. Every token accounted for, with live on-chain balances: <a href="./allocation.html">see the allocation page</a>.</li>
+        <li><strong>Opening pool price at graduation (V1 plan):</strong> 250M $KONG + 12,600 USDT ≈ $0.0000504 per $KONG (at full sell-out).</li>
+        <li><strong>Admin (V1 contracts):</strong> none. No owner, no pause, no upgrade, no withdraw function. The curve, the tiers and the refund rules are immutable.</li>
+        <li><strong>Pass royalty (V1 pass contract):</strong> 5% to the treasury on secondary sales (ERC-2981).</li>
       </ul>
     </section>
   </main>
@@ -327,9 +246,9 @@
   <footer class="site-footer">
     <div class="wrap">
       <ul class="facts">
-        <li><strong>KongSale:</strong> <a class="mono" id="footer-sale" href="#" target="_blank" rel="noopener">—</a></li>
-        <li><strong>KongToken ($KONG):</strong> <a class="mono" id="footer-token" href="#" target="_blank" rel="noopener">—</a></li>
-        <li><strong>KongMintPass:</strong> <a class="mono" id="footer-pass" href="#" target="_blank" rel="noopener">—</a></li>
+        <li><strong>KongSale (V1, deprecated):</strong> <a class="mono" id="footer-sale" href="#" target="_blank" rel="noopener">—</a></li>
+        <li><strong>KongToken ($KONG, V1):</strong> <a class="mono" id="footer-token" href="#" target="_blank" rel="noopener">—</a></li>
+        <li><strong>KongMintPass (V1, deprecated):</strong> <a class="mono" id="footer-pass" href="#" target="_blank" rel="noopener">—</a></li>
         <li><strong>USDT:</strong> <a class="mono" id="footer-usdt" href="#" target="_blank" rel="noopener">—</a></li>
         <li><strong>Agent ID registry:</strong> <a class="mono" id="footer-agent-id" href="#" target="_blank" rel="noopener">—</a></li>
         <li><strong>Allocation:</strong> <a href="./allocation.html">every $KONG accounted for, live on-chain balances</a></li>
@@ -343,14 +262,16 @@
         Nothing here is financial advice or a promise of returns. $KONG has no
         guaranteed value; the initial pool is thin and early sellers can move
         the price fast. Do your own research, and never spend more than you can
-        afford to lose. The only guarantee in the contract is the 100% USDT
-        refund if the sale does not sell out.
+        afford to lose. The cancelled V1 sale's contract promised a 100% USDT
+        refund if the sale did not sell out — the sale never ran, so no passes
+        exist and nothing is refundable. Do not send funds to the deprecated
+        V1 contracts.
       </p>
     </div>
   </footer>
 
   <noscript>
-    <p style="text-align:center;padding:2rem">$KONG minting needs JavaScript to talk to your wallet and read the blockchain.</p>
+    <p style="text-align:center;padding:2rem">This page needs JavaScript to load the sale status from BNB Chain. The V1 sale is deprecated — no sale is running.</p>
   </noscript>
   <script type="module" src="./app.js"></script>
 </body>

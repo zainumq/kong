@@ -1,15 +1,17 @@
 // KongMarket frontend configuration.
 //
 // =============================================================================
-// STATUS: KONTRAK MARKET BELUM DI-DEPLOY KE MAINNET.
+// STATUS: KONTRAK MARKET BELUM DI-DEPLOY KE MAINNET — SALE V1 DEPRECATED.
 // =============================================================================
-// Deploy mainnet ditahan sampai setelah pass pertama ada (sale dibuka
-// 1 Desember 2026) dan memakai KongMarketOracle USDT-only (opsi 2,
-// 26 Nov 2026): BNB dihapus dari kontrak — tidak ada lagi floor BNB,
-// kurs BNB/USDT, atau pembayaran BNB. ABI di bawah sudah disesuaikan
-// (buy non-payable). Sampai saat itu MARKET_ADDRESS adalah zero address dan
-// MARKET_DEPLOY_BLOCK null — halaman menampilkan pesan "Marketplace belum
-// dibuka" dengan rapi, bukan error mentah.
+// Deploy mainnet DITAHAN: sale V1 dibatalkan 30 Nov 2026 (peluncuran
+// 1 Desember 2026 dibatalkan, kontrak KongSale deprecated) dan tidak ada
+// pass yang pernah ada. Deploy market menunggu keputusan KONG V2. Sampai
+// saat itu MARKET_ADDRESS adalah zero address dan MARKET_DEPLOY_BLOCK
+// null — halaman menampilkan pesan "Marketplace belum dibuka" dengan
+// rapi, bukan error mentah. Market memakai KongMarketOracle USDT-only
+// (opsi 2, 26 Nov 2026): BNB dihapus dari kontrak — tidak ada lagi floor
+// BNB, kurs BNB/USDT, atau pembayaran BNB. ABI di bawah sudah disesuaikan
+// (buy non-payable).
 //
 // YANG HARUS DIISI SAAT DEPLOY MAINNET (hanya file ini yang perlu diubah):
 //   1. MARKET_ADDRESS  -> alamat kontrak KongMarket yang ter-deploy.

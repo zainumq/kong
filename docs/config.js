@@ -1,7 +1,12 @@
-// Kong mint-page frontend configuration.
+// Kong sale-page frontend configuration — V1 DEPRECATED (30 Nov 2026).
 //
 // All addresses are the DEPLOYED v3 contracts on BNB Smart Chain mainnet
 // (deployed 19 Nov 2026 via Remix; source verified on BscScan + Sourcify).
+// The v1 sale is CANCELLED: the 1 Dec 2026 launch never happened, no shares
+// were sold, no funds were collected. This config intentionally exposes
+// VIEW functions only (KONG_SALE_ABI) — the frontend cannot construct a
+// mint / approve / graduate / claim / refund call from it. Do not re-add
+// write entries without a founder decision.
 //
 // v3 fixes the v2 USDT decimals bug: BSC USDT (0x55d398…) has 18 decimals
 // (verified on-chain 19 Nov 2026), and the v3 sale prices shares at
@@ -50,17 +55,32 @@ export const RPC_URLS = [
 export const BSCSCAN_BASE = "https://bscscan.com";
 export const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
-// Sale timing (unix seconds). saleStart is immutable in the contract;
-// the deadline (saleStart + 30 days) and refund deadline (+ 14 more days)
-// are read live from the contract, but these constants document the plan.
-export const SALE_START = 1796058000; // 1 Dec 2026 00:00 WIB (30 Nov 17:00 UTC)
-export const SALE_START_LABEL = "1 December 2026, 00:00 WIB";
+// NOTE (30 Nov 2026, Task 1): the three exports below are used ONLY by
+// docs/market/ (KongMarket page) — the sale page (app.js) does not import
+// them anymore. ERC20_ABI keeps `approve` because the MARKET's buy flow
+// (a different, never-deployed contract) approves USDT to KongMarket, not
+// to the deprecated V1 sale. Do not use them to re-add a V1 sale path.
+export const ERC20_ABI = [
+  "function balanceOf(address owner) view returns (uint256)",
+  "function allowance(address owner, address spender) view returns (uint256)",
+  "function approve(address spender, uint256 amount) returns (bool)",
+  "function decimals() view returns (uint8)",
+  "function symbol() view returns (string)",
+];
+
+// The pass contract has no token enumeration, so the market page finds a
+// wallet's passes by scanning ownerOf(1..sharesSold), capped here.
+export const PASS_SCAN_CAP = 3000;
+
+// The V1 sale was scheduled for 1 December 2026, 00:00 WIB and CANCELLED
+// on 30 November 2026. SALE_START / SALE_START_LABEL were removed with
+// the countdown on 30 Nov 2026 (Task 1, Founder Directive #1) — no date
+// is shown anywhere on this page anymore.
 
 // Curve constants — immutable in KongSale.sol, mirrored here so the page
-// can compute quotes and tier boundaries without extra RPC calls.
-// (The USDT total always comes from the contract's quote() view.)
+// can show the cancelled V1 plan without extra RPC calls. Display only:
+// no shares can be bought at these prices anymore.
 export const MAX_SHARES = 10_000;
-export const MAX_PER_WALLET = 10;
 
 // Tier metadata. priceUsdt / tokensPerShare / referralPerShare are DISPLAY
 // values in whole USDT / KONG (not raw units). Ranges and artwork match
@@ -105,95 +125,21 @@ export const TIERS = [
   },
 ];
 
-// Minimal KongSale ABI — only the functions this frontend uses.
-// Signatures verified against src/KongSale.sol (v3, with referral).
-// Custom errors are included so ethers v6 can decode revert reasons.
+// Minimal KongSale ABI — VIEW functions only (read-only archive page).
+// The write functions (mintPass, graduate, claim, claimMany,
+// claimReferral, refund, refundMany) and the PassMinted event were REMOVED
+// on 30 Nov 2026 (Task 1, Founder Directive #1) so this frontend cannot
+// construct a V1 write. Signatures verified against src/KongSale.sol
+// (v3, with referral).
 export const KONG_SALE_ABI = [
-  // Writes
-  "function mintPass(uint256 amount, address referrer)",
-  "function graduate()",
-  "function claim(uint256 tokenId)",
-  "function claimMany(uint256[] tokenIds)",
-  "function claimReferral()",
-  "function refund(uint256 tokenId)",
-  "function refundMany(uint256[] tokenIds)",
-  // Sale state views
+  // Sale state views (archive display only)
   "function sharesSold() view returns (uint256)",
   "function totalRaised() view returns (uint256)",
-  "function graduated() view returns (bool)",
-  "function saleStart() view returns (uint256)",
-  "function saleDeadline() view returns (uint256)",
-  "function refundDeadline() view returns (uint256)",
-  "function saleActive() view returns (bool)",
-  "function refundActive() view returns (bool)",
-  "function mintedByWallet(address wallet) view returns (uint256)",
-  "function paidFor(uint256 tokenId) view returns (uint256)",
-  "function referralEarned(address referrer) view returns (uint256)",
-  "function referralClaimable(address referrer) view returns (uint256)",
-  "function quote(uint256 amount) view returns (uint256)",
   "function priceOfShare(uint256 shareNumber) view returns (uint256)",
-  "function tierOfShare(uint256 shareNumber) view returns (uint8)",
-  // Wiring views (sanity checks + footer)
-  "function pass() view returns (address)",
-  "function kong() view returns (address)",
-  "function usdt() view returns (address)",
-  "function agentId() view returns (address)",
-  "function MAX_SHARES() view returns (uint256)",
-  "function MAX_PER_WALLET() view returns (uint256)",
-  // Events (used to learn the tokenIds of freshly minted passes)
-  "event PassMinted(address indexed buyer, uint256 indexed tokenId, uint8 tier, uint256 price)",
-  // Custom errors (for human-readable revert messages)
-  "error SaleNotStarted()",
-  "error SaleEnded()",
-  "error SaleSoldOut()",
-  "error NotSoldOut()",
-  "error InvalidAmount()",
-  "error NoAgentId()",
-  "error ExceedsWalletCap()",
-  "error NotGraduated()",
-  "error AlreadyGraduated()",
-  "error RefundNotActive()",
-  "error RefundWindowClosed()",
-  "error AlreadySwept()",
-  "error NotPassOwner()",
-  "error Underfunded()",
-  "error SelfReferral()",
-  "error NothingToClaim()",
 ];
-
-// Minimal KongMintPass ABI — only the functions this frontend uses.
-// Signatures verified against src/KongMintPass.sol.
-// NOTE: the pass contract has NO totalSupply() and NO enumeration
-// (no tokenOfOwnerByIndex). Shares sold comes from KongSale.sharesSold(),
-// and a wallet's passes are found via an ownerOf() scan (see app.js).
-export const KONG_PASS_ABI = [
-  "function balanceOf(address owner) view returns (uint256)",
-  "function ownerOf(uint256 tokenId) view returns (address)",
-  "function tierOf(uint256 tokenId) view returns (uint8)",
-  "function claimableOf(uint256 tokenId) view returns (uint256)",
-  "function nextTokenId() view returns (uint256)",
-  "function name() view returns (string)",
-  "function symbol() view returns (string)",
-  "event Transfer(address indexed from, address indexed to, uint256 indexed tokenId)",
-];
-
-// Minimal ERC-20 ABI for USDT (allowance / approve flow) and KONG
-// (balance display). BSC USDT (0x55d398…) has **18 decimals** (verified
-// on-chain 19 Nov 2026 — NOT 6, despite the v2 contract's NatSpec);
-// KONG has 18. The app reads decimals() live and falls back to 18.
-export const ERC20_ABI = [
-  "function balanceOf(address owner) view returns (uint256)",
-  "function allowance(address owner, address spender) view returns (uint256)",
-  "function approve(address spender, uint256 amount) returns (bool)",
-  "function decimals() view returns (uint8)",
-  "function symbol() view returns (string)",
-];
-
-// The Agent ID registry only ever needs balanceOf.
-export const AGENT_ID_ABI = [
-  "function balanceOf(address owner) view returns (uint256)",
-];
-
+// KONG_PASS_ABI removed 30 Nov 2026 (Task 1): no pass reads/writes remain on this page.
+// ERC20_ABI removed 30 Nov 2026 (Task 1): no USDT/KONG balance or approve reads remain on this page.
+// AGENT_ID_ABI removed 30 Nov 2026 (Task 1): the Agent ID check left with the mint section. AGENT_ID_ADDRESS is kept for the footer link only.
 // AgentQuest — the free soulbound badge collection for Agent ID holders
 // (kingkoung.ai's Binance Agent ID Hackathon entry). Badge holders get
 // three benefits in the $KONG sale (see docs/agentquest-kong-benefit-plan.md):
@@ -221,13 +167,6 @@ export const AGENTQUEST_QUESTS = [
   { quest: 3, name: "Collector III" },
 ];
 
-// The pass contract has no token enumeration, so the frontend finds a
-// wallet's passes by scanning ownerOf(1..sharesSold). The scan stops as
-// soon as it has found as many passes as balanceOf() reports, and it
-// never scans past this cap; passes minted by this page are also cached
-// in localStorage, so the scan is mainly a fallback for passes bought
-// on secondary markets or minted elsewhere.
-export const PASS_SCAN_CAP = 3000;
-
+// PASS_SCAN_CAP removed 30 Nov 2026 (Task 1): the ownerOf pass scan left with the claim/refund sections.
 // How often the sale status panel refreshes from the chain (ms).
 export const SALE_POLL_MS = 30_000;
