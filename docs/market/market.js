@@ -18,7 +18,7 @@
 // zero address di market-config.js). Dalam kondisi itu halaman menampilkan
 // pesan "Marketplace belum dibuka" dan melewati semua pemanggilan kontrak
 // market — tidak ada error mentah. Sale KONG V2 SUDAH di-deploy 2 Des 2026
-// dan buka 3 Des 2026 00:00 WIB; status sale di halaman ini dibaca live
+// dan buka 2 Des 2026 17:00 UTC; status sale di halaman ini dibaca live
 // dari KongSaleV2 (sharesSold / totalRaised), tapi fase halaman sengaja
 // tetap statis sampai kontrak market di-deploy (lihat SALE_DEPRECATED).
 
@@ -110,7 +110,7 @@ const priceToUsdt = (price) => Number(ethers.formatUnits(price, 18));
 // Hanya sharesSold / totalRaised yang dipakai di sini; fase halaman sengaja
 // statis ("deprecated") sampai kontrak market di-deploy — lihat
 // SALE_DEPRECATED di bawah. Countdown dan kartu refund menampilkan teks
-// status V2 (buka 3 Des 2026 00:00 WIB; refund 2–16 Jan 2027).
+// status V2 (buka 2 Des 2026 17:00 UTC; refund 1–15 Jan 2027).
 const sale = {
   sharesSold: null,
   totalRaised: null,
@@ -411,7 +411,7 @@ async function refreshSaleState() {
 // Halaman market hanya punya satu fase ("deprecated") sampai kontrak market
 // di-deploy: tidak ada countdown live dan tidak ada klaim/refund di halaman
 // ini. Sale V1 (30 Nov 2026) deprecated — V1 sempat menjual 6 pass (6 USDT).
-// Sale KONG V2 di-deploy 2 Des 2026 dan buka 3 Des 2026 00:00 WIB; status
+// Sale KONG V2 di-deploy 2 Des 2026 dan buka 2 Des 2026 17:00 UTC; status
 // sale (sharesSold / totalRaised) tetap dibaca live dari KongSaleV2.
 // Menghubungkan fase halaman ke status sale V2 live (countdown, refund)
 // adalah perubahan logika — butuh keputusan founder, JANGAN diubah di sini.
@@ -431,7 +431,7 @@ function renderSaleStatus() {
   setPill(pill, phases[phase][0], phases[phase][1]);
 
   // Fase statis (lihat SALE_DEPRECATED): tidak ada countdown live —
-  // teks status V2 (buka 3 Des 2026 00:00 WIB) berasal dari i18n.
+  // teks status V2 (buka 2 Des 2026 17:00 UTC) berasal dari i18n.
   const label = $("countdown-label");
   const note = $("countdown-note");
   label.textContent = t("countdownLabelDeprecated");
@@ -453,7 +453,7 @@ function renderSaleStatus() {
     });
   }
 
-  // Kartu jendela refund — fase statis: teks V2 (refund 2–16 Jan 2027)
+  // Kartu jendela refund — fase statis: teks V2 (refund 1–15 Jan 2027)
   // berasal dari i18n; countdown refund "—" sampai ada countdown live.
   $("refund-label").textContent = t("refundLabel");
   $("refund-note").textContent = t("refundNoteDeprecated");

@@ -5,10 +5,10 @@
 // =============================================================================
 // Deploy mainnet DITAHAN: kontrak market belum di-deploy; deploy menunggu
 // keputusan founder. Sale KONG V2 SUDAH di-deploy 2 Des 2026 (KongSaleV2
-// 0x983840485024573D75F237BBb1c1721a7D908D01) dan buka 3 Des 2026 00:00 WIB;
+// 0x983840485024573D75F237BBb1c1721a7D908D01) dan buka 2 Des 2026 17:00 UTC;
 // pass V2 (KongMintPass 0x868CaAB92C3d8AFABc5142ba06DC23906c809886) akan ada
 // setelah sale dimulai. Sale V1 (30 Nov 2026) deprecated — V1 sempat
-// menjual 6 pass (6 USDT); refund V1: 31 Des 2026–14 Jan 2027. Sampai
+// menjual 6 pass (6 USDT); refund V1: 30 Des 2026–13 Jan 2027. Sampai
 // market di-deploy, MARKET_ADDRESS adalah zero address dan
 // MARKET_DEPLOY_BLOCK null — halaman menampilkan pesan "Marketplace belum
 // dibuka" dengan rapi, bukan error mentah. Market memakai

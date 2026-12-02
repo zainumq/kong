@@ -15,7 +15,7 @@
 //   holding no pass at mint time is silently ignored (mint succeeds).
 // - claim(tokenId) burns the pass for its KONG — open at finalize, NOT
 //   gated on the pool. refund(tokenId) burns the pass for a 100% refund
-//   of the USDT paid — only while refundActive() (2–16 Jan 2027, sale
+//   of the USDT paid — only while refundActive() (1–15 Jan 2027, sale
 //   not finalized). claimReferral() pays accrued referral rewards after
 //   finalize. finalize + seed are Safe 3-of-5 only.
 //
@@ -67,14 +67,14 @@ export const BSCSCAN_BASE = "https://bscscan.com";
 export const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
 // ---- Sale window (V2, immutable in KongSaleV2.sol) ----
-// saleStart = 3 Dec 2026 00:00 WIB; saleDeadline = saleStart + 30 days;
+// saleStart = 2 Dec 2026 17:00 UTC; saleDeadline = saleStart + 30 days;
 // refundDeadline = saleDeadline + 14 days.
 export const SALE_START = 1796230800;
 export const SALE_DEADLINE = 1798822800;
 export const REFUND_DEADLINE = 1800032400;
-export const SALE_START_LABEL = "3 Dec 2026 00:00 WIB";
-export const SALE_DEADLINE_LABEL = "2 Jan 2027 00:00 WIB";
-export const REFUND_WINDOW_LABEL = "2–16 Jan 2027";
+export const SALE_START_LABEL = "2 Dec 2026 17:00 UTC";
+export const SALE_DEADLINE_LABEL = "1 Jan 2027 17:00 UTC";
+export const REFUND_WINDOW_LABEL = "1–15 Jan 2027";
 
 // Curve constants — immutable in KongSaleV2.sol, mirrored here so the page
 // can render tiers and the mint quote without extra RPC calls. Display

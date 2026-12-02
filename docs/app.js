@@ -2,8 +2,8 @@
 //
 // Live sale: KongSaleV2 on BSC mainnet (deployed 2 Dec 2026, freeze
 // v2.3.8, source verified exact_match on BscScan + Sourcify).
-// Sale window: 3 Dec 2026 00:00 WIB – 2 Jan 2027 00:00 WIB (30 days),
-// refund window 2–16 Jan 2027 if the sale does not finalize.
+// Sale window: 2 Dec 2026 17:00 UTC – 1 Jan 2027 17:00 UTC (30 days),
+// refund window 1–15 Jan 2027 if the sale does not finalize.
 //
 // This page WRITES through the user's wallet (approve USDT, mintPass,
 // claim, refund, claimReferral) — every write needs an explicit user
@@ -344,7 +344,7 @@ function renderCountdown() {
   } else {
     title.textContent = "Sale ended";
     timer.textContent = `Ended ${SALE_DEADLINE_LABEL}`;
-    note.textContent = "Refund window: 2–16 Jan 2027 — see Claims & refunds below.";
+    note.textContent = "Refund window: 1–15 Jan 2027 — see Claims & refunds below.";
   }
 }
 
@@ -402,7 +402,7 @@ function renderSaleStatus() {
   else if (phase === "live") setPill(pill, "Live", "ok");
   else if (phase === "soldout") setPill(pill, "Sold out — finalize pending", "warn");
   else if (phase === "finalized") setPill(pill, "Finalized — claims open", "ok");
-  else setPill(pill, "Ended — refund window 2–16 Jan 2027", "warn");
+  else setPill(pill, "Ended — refund window 1–15 Jan 2027", "warn");
 
   if (sale.sharesSold !== null) {
     $("shares-status").textContent = `${fmtInt(sale.sharesSold)} / ${fmtInt(MAX_SHARES)} shares`;
@@ -434,7 +434,7 @@ function renderSaleStatus() {
     windowNote.textContent = "Full raise: 17,375 USDT";
   } else {
     windowStatus.textContent = `Ended ${SALE_DEADLINE_LABEL}`;
-    windowNote.textContent = "Refund window: 2–16 Jan 2027";
+    windowNote.textContent = "Refund window: 1–15 Jan 2027";
   }
 }
 
