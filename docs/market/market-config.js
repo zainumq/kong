@@ -1,17 +1,20 @@
 // KongMarket frontend configuration.
 //
 // =============================================================================
-// STATUS: KONTRAK MARKET BELUM DI-DEPLOY KE MAINNET — SALE V1 DEPRECATED.
+// STATUS: KONTRAK MARKET BELUM DI-DEPLOY KE MAINNET — MENUNGGU KEPUTUSAN.
 // =============================================================================
-// Deploy mainnet DITAHAN: sale V1 dibatalkan 30 Nov 2026 (peluncuran
-// 1 Desember 2026 dibatalkan, kontrak KongSale deprecated) dan tidak ada
-// pass yang pernah ada. Deploy market menunggu keputusan KONG V2. Sampai
-// saat itu MARKET_ADDRESS adalah zero address dan MARKET_DEPLOY_BLOCK
-// null — halaman menampilkan pesan "Marketplace belum dibuka" dengan
-// rapi, bukan error mentah. Market memakai KongMarketOracle USDT-only
-// (opsi 2, 26 Nov 2026): BNB dihapus dari kontrak — tidak ada lagi floor
-// BNB, kurs BNB/USDT, atau pembayaran BNB. ABI di bawah sudah disesuaikan
-// (buy non-payable).
+// Deploy mainnet DITAHAN: kontrak market belum di-deploy; deploy menunggu
+// keputusan founder. Sale KONG V2 SUDAH di-deploy 2 Des 2026 (KongSaleV2
+// 0x983840485024573D75F237BBb1c1721a7D908D01) dan buka 3 Des 2026 00:00 WIB;
+// pass V2 (KongMintPass 0x868CaAB92C3d8AFABc5142ba06DC23906c809886) akan ada
+// setelah sale dimulai. Sale V1 (30 Nov 2026) deprecated — V1 sempat
+// menjual 6 pass (6 USDT); refund V1: 31 Des 2026–14 Jan 2027. Sampai
+// market di-deploy, MARKET_ADDRESS adalah zero address dan
+// MARKET_DEPLOY_BLOCK null — halaman menampilkan pesan "Marketplace belum
+// dibuka" dengan rapi, bukan error mentah. Market memakai
+// KongMarketOracle USDT-only (opsi 2, 26 Nov 2026): BNB dihapus dari
+// kontrak — tidak ada lagi floor BNB, kurs BNB/USDT, atau pembayaran BNB.
+// ABI di bawah sudah disesuaikan (buy non-payable).
 //
 // YANG HARUS DIISI SAAT DEPLOY MAINNET (hanya file ini yang perlu diubah):
 //   1. MARKET_ADDRESS  -> alamat kontrak KongMarket yang ter-deploy.
@@ -87,12 +90,13 @@ export const BSCSCAN_API_KEY = "";
 export const MARKET_FEE_BPS = 100;
 
 // Floor harga per tier (spek §4a) — harga listing tidak boleh di bawah ini.
-// Floor USDT = harga mint per tier (pasti). Tidak ada floor BNB — market
-// USDT-only sejak 26 Nov 2026 (opsi 2). Nilai di sini dalam desimal
-// manusia (bukan raw); parseUnits(value, 18) berlaku untuk USDT 18 desimal.
+// Floor USDT = harga mint per tier KONG V2 (pasti): Gold 1, Silver 1,75,
+// Bronze 2. Tidak ada floor BNB — market USDT-only sejak 26 Nov 2026
+// (opsi 2). Nilai di sini dalam desimal manusia (bukan raw);
+// parseUnits(value, 18) berlaku untuk USDT 18 desimal.
 export const TIER_FLOORS = {
   1: { usdt: "1" },
-  2: { usdt: "1.5" },
+  2: { usdt: "1.75" },
   3: { usdt: "2" },
 };
 

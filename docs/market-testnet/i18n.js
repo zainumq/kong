@@ -61,7 +61,7 @@ export const I18N = {
     heroTitle: "Coba marketplace-nya, gratis.",
     heroP1: "Demo ini memakai kontrak marketplace $KONG yang sama persis dengan versi mainnet — hanya saja berjalan di BSC Testnet dengan token test. Ambil tBNB dari faucet, mint test USDT, klaim satu test pass gratis, lalu coba jual beli seperti di mainnet nanti.",
     heroP2: "Non-custodial: pass tetap di wallet penjual selama ter-listing. Dana terbagi otomatis — penjual 94%, royalti 5% ke treasury, fee marketplace 1%.",
-    heroP3: "Harga listing tidak boleh di bawah floor tier-nya (sama dengan harga mint): 1 / 1,5 / 2 test USDT.",
+    heroP3: "Harga listing tidak boleh di bawah floor tier-nya (sama dengan harga mint): 1 / 1,75 / 2 test USDT.",
 
     // -- token test --
     testTokensAria: "Token test",
@@ -120,8 +120,8 @@ export const I18N = {
     thBreakeven: "Harga impas*",
     tier1Usdt: "1 test USDT",
     tier1Be: "1,064 test USDT",
-    tier2Usdt: "1,5 test USDT",
-    tier2Be: "1,596 test USDT",
+    tier2Usdt: "1,75 test USDT",
+    tier2Be: "1,862 test USDT",
     tier3Usdt: "2 test USDT",
     tier3Be: "2,128 test USDT",
     breakevenNote:
@@ -371,7 +371,7 @@ export const I18N = {
     heroTitle: "Try the marketplace, free.",
     heroP1: "This demo uses the exact same $KONG marketplace contracts as the mainnet version — only running on BSC Testnet with test tokens. Get tBNB from the faucet, mint test USDT, claim one free test pass, then try buying and selling just like on mainnet.",
     heroP2: "Non-custodial: the pass stays in the seller's wallet while listed. Funds split automatically — seller 94%, royalty 5% to treasury, marketplace fee 1%.",
-    heroP3: "Listing prices cannot go below the tier floor (same as the mint price): 1 / 1.5 / 2 test USDT.",
+    heroP3: "Listing prices cannot go below the tier floor (same as the mint price): 1 / 1.75 / 2 test USDT.",
 
     // -- test tokens --
     testTokensAria: "Test tokens",
@@ -430,8 +430,8 @@ export const I18N = {
     thBreakeven: "Breakeven price*",
     tier1Usdt: "1 test USDT",
     tier1Be: "1.064 test USDT",
-    tier2Usdt: "1.5 test USDT",
-    tier2Be: "1.596 test USDT",
+    tier2Usdt: "1.75 test USDT",
+    tier2Be: "1.862 test USDT",
     tier3Usdt: "2 test USDT",
     tier3Be: "2.128 test USDT",
     breakevenNote:
@@ -686,7 +686,7 @@ export const I18N = {
     heroTitle: "免费体验市场。",
     heroP1: "本演示使用的 $KONG 市场合约与主网版本完全相同——只不过运行在 BSC 测试网，使用测试代币。从水龙头领取 tBNB，铸造测试 USDT，免费领取 1 个测试通行证，然后像在主网一样体验买卖。",
     heroP2: "非托管：挂单期间通行证仍在卖家钱包中。资金自动分配——卖家 94%、版税 5% 归财库、市场手续费 1%。",
-    heroP3: "挂单价格不得低于该等级的底价（与铸造价相同）：1 / 1.5 / 2 测试 USDT。",
+    heroP3: "挂单价格不得低于该等级的底价（与铸造价相同）：1 / 1.75 / 2 测试 USDT。",
 
     // -- 测试代币 --
     testTokensAria: "测试代币",
@@ -743,8 +743,8 @@ export const I18N = {
     thBreakeven: "保本价*",
     tier1Usdt: "1 测试 USDT",
     tier1Be: "1.064 测试 USDT",
-    tier2Usdt: "1.5 测试 USDT",
-    tier2Be: "1.596 测试 USDT",
+    tier2Usdt: "1.75 测试 USDT",
+    tier2Be: "1.862 测试 USDT",
     tier3Usdt: "2 测试 USDT",
     tier3Be: "2.128 测试 USDT",
     breakevenNote:

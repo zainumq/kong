@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <!--
-  $KONG on-chain accounting page. Published 23 Nov 2026.
+  $KONG on-chain accounting page. KONG V2 — rewritten 2 Dec 2026.
   Live balances refresh from the chain; "allocated" is what each
   address is supposed to hold. Public page: amounts in KONG/USDT/BNB only.
+  V1 (deprecated) allocations are listed at the bottom as a historical
+  archive only — they are NOT part of V2 accounting.
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="$KONG allocation, verified on-chain: every token of the 1,000,000,000 supply, with live balances and BscScan links. No promises — check it yourself." />
-  <meta property="og:title" content="$KONG — On-Chain Allocation" />
+  <meta name="description" content="$KONG allocation (KONG V2), verified on-chain: every token of the 1,000,000,000 supply, with live balances and BscScan links. No promises — check it yourself." />
+  <meta property="og:title" content="$KONG — On-Chain Allocation (KONG V2)" />
   <meta property="og:description" content="Every $KONG accounted for: sale, treasury, team, community distributor and vesting — live balances, BscScan links." />
   <meta property="og:url" content="https://zainumq.github.io/kong/allocation.html" />
-  <title>$KONG — On-Chain Allocation</title>
+  <title>$KONG — On-Chain Allocation (KONG V2)</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
@@ -40,15 +42,15 @@
         </div>
       </div>
       <div class="header-actions">
-        <a class="btn btn-primary" href="./index.html">Sale page (V1, deprecated)</a>
+        <a class="btn btn-primary" href="./index.html">Sale page (KONG V2)</a>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="banner banner-error" role="alert">
-      <strong>Sale postponed — V1 (deprecated), historical archive.</strong>
-      <span>The v1 sale contract is deprecated (1 December launch cancelled — security finding in graduation). A new sale (KONG V2) is being prepared and will be audited before launch. The allocations below describe the v1 token as a historical record; V2 allocations will be published with the new contracts.</span>
+    <div class="banner banner-warn" role="note">
+      <strong>KONG V2 — live on-chain.</strong>
+      <span>The V2 sale contract was deployed 2 Dec 2026 and opens 3 Dec 2026 00:00 WIB. The allocations below describe the V2 token (KongToken 0xD911…76a) — every balance refreshes live from the chain. The deprecated V1 allocations are kept at the bottom of this page as a historical archive only.</span>
     </div>
 
     <section aria-label="Allocation overview">
@@ -74,38 +76,38 @@
         <tbody>
           <tr>
             <td><strong>Sale contract</strong><br /><span class="muted-text">485M buyer claims + 250M liquidity pool + 15M referral pool</span></td>
-            <td><a class="addr" href="https://bscscan.com/address/0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3" target="_blank" rel="noopener">0x2F37…A3e3</a><br /><span class="muted-text">KongSale</span></td>
+            <td><a class="addr" href="https://bscscan.com/address/0x983840485024573D75F237BBb1c1721a7D908D01" target="_blank" rel="noopener">0x9838…8D01</a><br /><span class="muted-text">KongSaleV2</span></td>
             <td class="num">750,000,000</td>
-            <td class="num live" data-balance="0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3">…</td>
+            <td class="num live" data-balance="0x983840485024573D75F237BBb1c1721a7D908D01">…</td>
           </tr>
           <tr>
-            <td><strong>Treasury vesting</strong><br /><span class="muted-text">90-day cliff, then linear over 365 days from graduation</span></td>
-            <td><a class="addr" href="https://bscscan.com/address/0xd895ca5F431bA80687Bc9bf614EF850472E19f8B" target="_blank" rel="noopener">0xd895…f8B</a><br /><span class="muted-text">KongVesting</span></td>
+            <td><strong>Treasury vesting</strong><br /><span class="muted-text">30-day cliff, then linear over 180 days from finalize. Beneficiary: Account 16 (treasury).</span></td>
+            <td><a class="addr" href="https://bscscan.com/address/0x124c948C93e44f2DD27e318CC7e1108eE2dc7c5c" target="_blank" rel="noopener">0x124c…c5c</a><br /><span class="muted-text">KongVestingV2</span></td>
             <td class="num">100,000,000</td>
-            <td class="num live" data-balance="0xd895ca5F431bA80687Bc9bf614EF850472E19f8B">…</td>
+            <td class="num live" data-balance="0x124c948C93e44f2DD27e318CC7e1108eE2dc7c5c">…</td>
           </tr>
           <tr>
-            <td><strong>Team vesting</strong><br /><span class="muted-text">90-day cliff, then linear over 365 days from graduation</span></td>
-            <td><a class="addr" href="https://bscscan.com/address/0x11151065995e0B2B6989038181Dd42902ae28078" target="_blank" rel="noopener">0x1115…078</a><br /><span class="muted-text">KongVesting</span></td>
+            <td><strong>Team vesting</strong><br /><span class="muted-text">30-day cliff, then linear over 180 days from finalize. Beneficiary: team address 0x96fb…9be2.</span></td>
+            <td><a class="addr" href="https://bscscan.com/address/0xE2e1DB36A439a063153A8CC4120dB5AA084C87Cb" target="_blank" rel="noopener">0xE2e1…87Cb</a><br /><span class="muted-text">KongVestingV2</span></td>
             <td class="num">100,000,000</td>
-            <td class="num live" data-balance="0x11151065995e0B2B6989038181Dd42902ae28078">…</td>
+            <td class="num live" data-balance="0xE2e1DB36A439a063153A8CC4120dB5AA084C87Cb">…</td>
           </tr>
           <tr>
-            <td><strong>Community — Merkle distributor</strong><br /><span class="muted-text">10M holder airdrop + 20M buyer bonus (cap) + 3M streak pool. Claims would have opened after the graduation snapshot, gas-only, no fee. Funded 23 Nov 2026 for the cancelled V1 sale — no snapshot was ever taken and nothing was distributed.</span></td>
-            <td><a class="addr" href="https://bscscan.com/address/0xdbe15d0566205cdf94288bc983fb72e279278234" target="_blank" rel="noopener">0xdbe1…8234</a><br /><span class="muted-text">KongMerkleDistributor</span></td>
-            <td class="num">33,000,000</td>
-            <td class="num live" data-balance="DISTRIBUTOR_ADDRESS">…</td>
+            <td><strong>Community — Merkle distributor</strong><br /><span class="muted-text">10M holder airdrop + 20M buyer bonus (cap) + 5M streak pool. Claims open after the finalize snapshot, gas-only, no fee. Funded 2 Dec 2026 for KONG V2.</span></td>
+            <td><a class="addr" href="https://bscscan.com/address/0x9bd2F0544865CF9Bb024a1A7f8672B8f3F93d6d4" target="_blank" rel="noopener">0x9bd2…d6d4</a><br /><span class="muted-text">KongMerkleDistributorV2</span></td>
+            <td class="num">35,000,000</td>
+            <td class="num live" data-balance="0x9bd2F0544865CF9Bb024a1A7f8672B8f3F93d6d4">…</td>
           </tr>
           <tr>
-            <td><strong>Community — reserve vesting</strong><br /><span class="muted-text">14-day cliff, then linear over 16 days — fully vested 30 days after deploy. Future community programs.</span></td>
-            <td><a class="addr" href="https://bscscan.com/address/0xb43CF1d851d631c935e0FfD8b45016213F58bB82" target="_blank" rel="noopener">0xb43C…bB82</a><br /><span class="muted-text">KongCommunityVesting</span></td>
+            <td><strong>Community vesting</strong><br /><span class="muted-text">14-day cliff, then linear over 16 days — fully vested 30 days after finalize. Beneficiary: community address 0xF7E8…bFA1. Future community programs.</span></td>
+            <td><a class="addr" href="https://bscscan.com/address/0xe507533e0C099A7081C793E66c0CA73fB26C0901" target="_blank" rel="noopener">0xe507…901</a><br /><span class="muted-text">KongVestingV2</span></td>
             <td class="num">10,000,000</td>
-            <td class="num live" data-balance="COMMUNITY_VESTING_ADDRESS">…</td>
+            <td class="num live" data-balance="0xe507533e0C099A7081C793E66c0CA73fB26C0901">…</td>
           </tr>
           <tr>
-            <td><strong>Community — liquid reserve</strong><br /><span class="muted-text">Held in the builder wallet for near-term community programs. Visible on-chain at all times.</span></td>
+            <td><strong>Deployer reserve</strong><br /><span class="muted-text">Held in the builder wallet (Account 16) as the liquid reserve. Visible on-chain at all times.</span></td>
             <td><a class="addr" href="https://bscscan.com/address/0xed1A29F81a61029089Ad8D641670baD47bDced3A" target="_blank" rel="noopener">0xed1A…ed3A</a><br /><span class="muted-text">Builder wallet (Account 16)</span></td>
-            <td class="num">7,000,000</td>
+            <td class="num">5,000,000</td>
             <td class="num live" data-balance="0xed1A29F81a61029089Ad8D641670baD47bDced3A">…</td>
           </tr>
           <tr class="total">
@@ -118,20 +120,22 @@
       </table>
 
       <p class="muted-text">
-        The 50M community allocation is fully accounted for: 33M in the Merkle
-        distributor + 10M in the reserve vesting + 7M liquid reserve in the
-        builder wallet. Both the distributor and the vesting were deployed and
-        funded 23 Nov 2026 for the cancelled V1 sale.
+        The V2 allocation is fully accounted for: 750M sale + 100M treasury
+        vesting + 100M team vesting + 35M Merkle distributor + 10M community
+        vesting + 5M deployer reserve = 1,000,000,000. The distributor's 35M
+        breaks down as 10M holder airdrop + 20M buyer bonus (cap) + 5M streak
+        pool.
       </p>
     </section>
 
     <section aria-label="Distribution rules">
-      <h2>How the 33M community distribution is calculated</h2>
+      <h2>How the 35M community distribution is calculated</h2>
       <p class="section-note">
-        All three pools would have paid out of the Merkle distributor above,
-        pro-rata from a snapshot taken at the graduation block — the block
-        where the 10,000th share sells and the pool forms. The V1 sale never
-        ran, so no snapshot was taken and nothing was distributed.
+        All three pools pay out of the Merkle distributor above, pro-rata
+        from a snapshot taken at the finalize block — the block where the sale
+        finalizes (all 10,000 shares sold, or the Safe finalizes). Claims are
+        gas-only, no fee, with a 180-day claim window after the Merkle root
+        is set.
       </p>
       <ul class="facts">
         <li><strong>Holder airdrop — 10,000,000 KONG:</strong> split strictly
@@ -144,13 +148,13 @@
         bonuses exceed the 20M pool, every bonus scales down by the same
         pro-rata factor. This stacks with the 3% referral already in the sale
         contract.</li>
-        <li><strong>Streak pool — 3,000,000 KONG:</strong> split pro-rata by
-        total check-in days at graduation. A missed UTC day resets the streak,
-        but never the total check-in days.</li>
+        <li><strong>Streak pool — 5,000,000 KONG:</strong> split pro-rata by
+        total check-in days at the finalize snapshot. A missed day resets the
+        streak, but never the total check-in days.</li>
         <li><strong>Verification:</strong> before the root is set (target:
-        within 7 days of graduation), the full tree data is published in the
+        within 7 days of finalize), the full tree data is published in the
         <a href="https://github.com/zainumq/kong">kong repo</a> and on this
-        site: the graduation block, the total badge count, every wallet's
+        site: the finalize block, the total badge count, every wallet's
         three amounts, the bonus pool total and scaling factor, and the leaf
         and proof for each address. The tree data goes public at least 3 days
         before the root is set, so holders have time to check their amounts
@@ -171,13 +175,29 @@
     <section aria-label="Notes">
       <h2>Notes</h2>
       <ul class="facts">
-        <li><strong>Verification:</strong> KongToken, KongSale, KongMintPass, both vestings, the Merkle distributor and the community vesting are all verified on BscScan and Sourcify.</li>
-        <li><strong>Beneficiary:</strong> both vestings and the community reserve benefit the builder wallet (Account 16) — the schedules above are the lock, not the address. The distributor pays the community directly; the builder cannot claim from it.</li>
-        <li><strong>Abandoned v2 token:</strong> the deployer wallet also holds 50M of the old v2 $KONG, a buggy token with no market and no value. It is not part of this accounting — the v2 contracts are abandoned and must never be used.</li>
-        <li><strong>The V1 sale never ran:</strong> no graduation snapshot was
-        taken, no airdrop or bonus was paid, and no passes exist to refund.
-        The 33M in the distributor is untouched; what happens to V1
-        allocations under KONG V2 is a founder decision, not decided here.</li>
+        <li><strong>Verification:</strong> KongToken, KongSaleV2, KongMintPass, all three vestings and the Merkle distributor are verified exact_match on BscScan and Sourcify.</li>
+        <li><strong>Beneficiaries:</strong> the treasury vesting benefits Account 16 (treasury), the team vesting benefits the team address (0x96fb…9be2), the community vesting benefits the community address (0xF7E8…bFA1) — the schedules above are the lock, not the address. The distributor pays the community directly; the builder cannot claim from it.</li>
+        <li><strong>Admin:</strong> the sale and token contracts have no owner, no pause, no upgrade and no withdraw function. Finalize and seeding are executed only by the Safe (3-of-5, 0xE936…22c2).</li>
+      </ul>
+    </section>
+
+    <section aria-label="V1 archive">
+      <h2>V1 archive (deprecated — historical record only)</h2>
+      <p class="section-note">
+        The V1 sale (30 Nov 2026) is deprecated and is <strong>not</strong>
+        part of V2 accounting. Do not send funds to the V1 contracts.
+      </p>
+      <ul class="facts">
+        <li><strong>V1 sale:</strong> KongSale 0x2F37…A3e3 sold 6 shares
+        (6 USDT) to one wallet; KongMintPass V1 0x615A…f89B #1–#6. The V1
+        refund window is 31 Dec 2026 – 14 Jan 2027 (burn a V1 pass for a
+        100% refund of the USDT paid).</li>
+        <li><strong>V1 allocations (historical):</strong> V1 token
+        0x410e…6ee4 — sale 750M (KongSale 0x2F37…A3e3), treasury vesting
+        100M (0xd895…f8B), team vesting 100M (0x1115…078), Merkle
+        distributor 33M (0xdbe1…8234), community vesting 10M
+        (0xb43C…bB82). What happens to the V1 funds under KONG V2 is a
+        founder decision, not decided here.</li>
       </ul>
     </section>
   </main>
@@ -193,9 +213,10 @@
         Nothing here is financial advice or a promise of returns. $KONG has no
         guaranteed value; the initial pool is thin and early sellers can move
         the price fast. Do your own research, and never spend more than you can
-        afford to lose. The cancelled V1 sale's contract promised a 100% USDT
-        refund if the sale did not sell out — the sale never ran, so no passes
-        exist and nothing is refundable. Do not send funds to the deprecated
+        afford to lose. If the V2 sale does not sell out in 30 days, a 14-day
+        refund window opens (2–16 Jan 2027): burn a pass for a 100% refund of
+        the USDT paid for it. The V1 sale sold 6 passes (6 USDT); V1 refunds
+        run 31 Dec 2026 – 14 Jan 2027. Do not send funds to the deprecated
         V1 contracts.
       </p>
     </div>
@@ -204,11 +225,8 @@
   <script type="module">
     import { ethers } from "https://cdn.jsdelivr.net/npm/ethers@6.13.5/+esm";
 
-    // Mainnet addresses (deployed + funded 23 Nov 2026).
-    const DISTRIBUTOR_ADDRESS = "0xdbe15d0566205cdf94288bc983fb72e279278234"; // funded 33M KONG
-    const COMMUNITY_VESTING_ADDRESS = "0xb43CF1d851d631c935e0FfD8b45016213F58bB82"; // funded 10M KONG
-
-    const KONG = "0x410eAA536d701c5096619be8cBB6D46643796ee4";
+    // Mainnet addresses — KONG V2 (deployed + funded 2 Dec 2026).
+    const KONG = "0xD911B9e72d796A3e6f332A500b0BCAd61a00276a";
     const RPCS = [
       "https://bsc-dataseed.bnbchain.org",
       "https://bsc-dataseed1.bnbchain.org",
@@ -239,9 +257,7 @@
       const kong = new ethers.Contract(KONG, ABI, p);
       let total = 0n;
       for (const el of document.querySelectorAll("[data-balance]")) {
-        let addr = el.getAttribute("data-balance");
-        if (addr === "DISTRIBUTOR_ADDRESS") addr = DISTRIBUTOR_ADDRESS;
-        if (addr === "COMMUNITY_VESTING_ADDRESS") addr = COMMUNITY_VESTING_ADDRESS;
+        const addr = el.getAttribute("data-balance");
         if (!addr) { el.textContent = "—"; continue; }
         try {
           const bal = await kong.balanceOf(addr);

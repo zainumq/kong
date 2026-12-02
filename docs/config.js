@@ -1,23 +1,34 @@
-// Kong sale-page frontend configuration — V1 DEPRECATED (30 Nov 2026).
+// Kong sale-page frontend configuration — KONG V2 (deployed 2 Dec 2026).
 //
-// All addresses are the DEPLOYED v3 contracts on BNB Smart Chain mainnet
-// (deployed 19 Nov 2026 via Remix; source verified on BscScan + Sourcify).
-// The v1 sale is CANCELLED: the 1 Dec 2026 launch never happened, no shares
-// were sold, no funds were collected. This config intentionally exposes
-// VIEW functions only (KONG_SALE_ABI) — the frontend cannot construct a
-// mint / approve / graduate / claim / refund call from it. Do not re-add
-// write entries without a founder decision.
+// All addresses are the DEPLOYED V2 contracts on BNB Smart Chain mainnet
+// (deployed 2 Dec 2026 via Remix from freeze v2.3.8; source verified
+// exact_match on BscScan + Sourcify for all 7 contracts: token, sale,
+// pass, 3 vestings, distributor). The V1 sale (30 Nov 2026) is deprecated
+// and is NOT referenced anywhere in this file anymore.
 //
-// v3 fixes the v2 USDT decimals bug: BSC USDT (0x55d398…) has 18 decimals
-// (verified on-chain 19 Nov 2026), and the v3 sale prices shares at
-// 1e18 / 1.5e18 / 2e18 raw units = 1 / 1.5 / 2 USDT (verified on-chain:
-// TIER1_PRICE() = 1e18, quote(1) = 1e18). The v2 contracts are abandoned
-// and must never be pointed at again (old token 0x6D877542…,
-// old sale 0x7255d2Cd…).
+// Sale mechanics (verified on-chain, KongSaleV2.sol):
+// - 10,000 shares, max 10 per wallet (cumulative, mintedByWallet).
+// - Minting REQUIRES a Binance Agent ID (agentId.balanceOf > 0).
+// - mintPass(amount, referrer): buyer approves USDT to the sale first
+//   (BSC USDT has 18 decimals; approve the exact quote() total).
+// - Referrer or address(0) for none; self-referral reverts; a referrer
+//   holding no pass at mint time is silently ignored (mint succeeds).
+// - claim(tokenId) burns the pass for its KONG — open at finalize, NOT
+//   gated on the pool. refund(tokenId) burns the pass for a 100% refund
+//   of the USDT paid — only while refundActive() (2–16 Jan 2027, sale
+//   not finalized). claimReferral() pays accrued referral rewards after
+//   finalize. finalize + seed are Safe 3-of-5 only.
+//
+// This config is shared with docs/market/ (KongMarket page), which imports
+// KONG_SALE_ADDRESS, KONG_PASS_ADDRESS, USDT_ADDRESS, TIERS,
+// KONG_SALE_ABI, ERC20_ABI, PASS_SCAN_CAP and the chain/RPC constants.
+// Keep those exports (names and shapes) stable.
 
-export const KONG_TOKEN_ADDRESS = "0x410eAA536d701c5096619be8cBB6D46643796ee4";
-export const KONG_SALE_ADDRESS = "0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3";
-export const KONG_PASS_ADDRESS = "0x615AAaFF423f1005B7bF51e3dEC6BbF5958Af89B";
+export const KONG_TOKEN_ADDRESS = "0xD911B9e72d796A3e6f332A500b0BCAd61a00276a";
+export const KONG_SALE_ADDRESS = "0x983840485024573D75F237BBb1c1721a7D908D01";
+export const KONG_PASS_ADDRESS = "0x868CaAB92C3d8AFABc5142ba06DC23906c809886";
+export const KONG_DISTRIBUTOR_ADDRESS = "0x9bd2F0544865CF9Bb024a1A7f8672B8f3F93d6d4";
+export const SAFE_ADDRESS = "0xE93626508366eAa1B6bfA0a9Ce2fCCa0837C22c2";
 export const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955";
 
 // Canonical SPACE ID Agent ID registry on BNB Chain. Never changes.
@@ -55,11 +66,136 @@ export const RPC_URLS = [
 export const BSCSCAN_BASE = "https://bscscan.com";
 export const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
-// NOTE (30 Nov 2026, Task 1): the three exports below are used ONLY by
-// docs/market/ (KongMarket page) — the sale page (app.js) does not import
-// them anymore. ERC20_ABI keeps `approve` because the MARKET's buy flow
-// (a different, never-deployed contract) approves USDT to KongMarket, not
-// to the deprecated V1 sale. Do not use them to re-add a V1 sale path.
+// ---- Sale window (V2, immutable in KongSaleV2.sol) ----
+// saleStart = 3 Dec 2026 00:00 WIB; saleDeadline = saleStart + 30 days;
+// refundDeadline = saleDeadline + 14 days.
+export const SALE_START = 1796230800;
+export const SALE_DEADLINE = 1798822800;
+export const REFUND_DEADLINE = 1800032400;
+export const SALE_START_LABEL = "3 Dec 2026 00:00 WIB";
+export const SALE_DEADLINE_LABEL = "2 Jan 2027 00:00 WIB";
+export const REFUND_WINDOW_LABEL = "2–16 Jan 2027";
+
+// Curve constants — immutable in KongSaleV2.sol, mirrored here so the page
+// can render tiers and the mint quote without extra RPC calls. Display
+// values (priceUsdt / tokensPerShare / referralPerShare) are in whole
+// USDT / KONG (not raw units); USDT has 18 decimals on BSC.
+export const MAX_SHARES = 10_000;
+export const MAX_PER_WALLET = 10;
+export const FULL_RAISE_USDT = 17_375;
+
+export const TIERS = [
+  {
+    tier: 1,
+    name: "Tier 1 — Gold",
+    range: "Shares 1–1,000",
+    firstShare: 1,
+    lastShare: 1000,
+    priceUsdt: "1",
+    tokensPerShare: 60_000,
+    referralPerShare: 1_800,
+    image: "https://zainumq.github.io/kong/kong-pass-tier1.gif",
+    color: "#d4af37",
+  },
+  {
+    tier: 2,
+    name: "Tier 2 — Silver",
+    range: "Shares 1,001–7,500",
+    firstShare: 1001,
+    lastShare: 7500,
+    priceUsdt: "1.75",
+    tokensPerShare: 50_000,
+    referralPerShare: 1_500,
+    image: "https://zainumq.github.io/kong/kong-pass-tier2.gif",
+    color: "#9fb3c8",
+  },
+  {
+    tier: 3,
+    name: "Tier 3 — Bronze",
+    range: "Shares 7,501–10,000",
+    firstShare: 7501,
+    lastShare: 10_000,
+    priceUsdt: "2",
+    tokensPerShare: 40_000,
+    referralPerShare: 1_200,
+    image: "https://zainumq.github.io/kong/kong-pass-tier3.gif",
+    color: "#cd7f32",
+  },
+];
+
+// KongSaleV2 ABI — views + the writes this page offers (mint / claim /
+// refund / referral claim). Signatures verified against src/KongSaleV2.sol
+// (freeze v2.3.8). priceOfShare / tokensOfShare / tierOfShare are pure;
+// quote() sums the per-share prices of the next `amount` shares.
+export const KONG_SALE_ABI = [
+  // Sale state views
+  "function sharesSold() view returns (uint256)",
+  "function totalRaised() view returns (uint256)",
+  "function saleStart() view returns (uint256)",
+  "function saleDeadline() view returns (uint256)",
+  "function refundDeadline() view returns (uint256)",
+  "function saleActive() view returns (bool)",
+  "function refundActive() view returns (bool)",
+  "function finalized() view returns (bool)",
+  "function seeded() view returns (bool)",
+  "function graduated() view returns (bool)",
+  "function finalizedAt() view returns (uint256)",
+  "function mintedByWallet(address wallet) view returns (uint256)",
+  "function paidFor(uint256 tokenId) view returns (uint256)",
+  "function referralEarned(address referrer) view returns (uint256)",
+  "function referralClaimable(address referrer) view returns (uint256)",
+  "function liquidityUsdt() view returns (uint256)",
+  // Per-share pricing (pure)
+  "function priceOfShare(uint256 shareNumber) view returns (uint256)",
+  "function tierOfShare(uint256 shareNumber) view returns (uint8)",
+  "function tokensOfShare(uint256 shareNumber) view returns (uint256)",
+  "function referralOfShare(uint256 shareNumber) view returns (uint256)",
+  "function quote(uint256 amount) view returns (uint256 total)",
+  // Constants
+  "function MAX_SHARES() view returns (uint256)",
+  "function MAX_PER_WALLET() view returns (uint256)",
+  // Wiring (immutables)
+  "function kong() view returns (address)",
+  "function usdt() view returns (address)",
+  "function agentId() view returns (address)",
+  "function safe() view returns (address)",
+  "function treasury() view returns (address)",
+  "function team() view returns (address)",
+  "function community() view returns (address)",
+  "function pass() view returns (address)",
+  "function treasuryVesting() view returns (address)",
+  "function teamVesting() view returns (address)",
+  "function communityVesting() view returns (address)",
+  // Writes
+  "function mintPass(uint256 amount, address referrer)",
+  "function claim(uint256 tokenId)",
+  "function claimMany(uint256[] tokenIds)",
+  "function claimReferral()",
+  "function refund(uint256 tokenId)",
+  "function refundMany(uint256[] tokenIds)",
+  // Events
+  "event PassMinted(address indexed buyer, uint256 indexed tokenId, uint8 tier, uint256 price)",
+];
+
+// KongMintPass ABI — the views this page uses (owned-pass scan, claim
+// amounts, tier art). The pass has no token enumeration, so owned passes
+// are found by scanning ownerOf(1..sharesSold), capped by PASS_SCAN_CAP.
+// tokenId == share number (mint() returns nextTokenId, starting at 1).
+export const KONG_PASS_ABI = [
+  "function balanceOf(address owner) view returns (uint256)",
+  "function ownerOf(uint256 tokenId) view returns (address)",
+  "function tokenURI(uint256 tokenId) view returns (string)",
+  "function tierOf(uint256 tokenId) view returns (uint8)",
+  "function tierImageURI(uint8 tier) view returns (string)",
+  "function claimableOf(uint256 tokenId) view returns (uint256)",
+  "function nextTokenId() view returns (uint256)",
+  "function sale() view returns (address)",
+  "function MAX_SUPPLY() view returns (uint256)",
+  "function ROYALTY_BPS() view returns (uint256)",
+  "function royaltyInfo(uint256 tokenId, uint256 salePrice) view returns (address receiver, uint256 royaltyAmount)",
+  "event Transfer(address indexed from, address indexed to, uint256 indexed tokenId)",
+];
+
 export const ERC20_ABI = [
   "function balanceOf(address owner) view returns (uint256)",
   "function allowance(address owner, address spender) view returns (uint256)",
@@ -68,83 +204,22 @@ export const ERC20_ABI = [
   "function symbol() view returns (string)",
 ];
 
-// The pass contract has no token enumeration, so the market page finds a
-// wallet's passes by scanning ownerOf(1..sharesSold), capped here.
+// The pass contract has no token enumeration, so the page finds a wallet's
+// passes by scanning ownerOf(1..sharesSold), capped here.
 export const PASS_SCAN_CAP = 3000;
 
-// The V1 sale was scheduled for 1 December 2026, 00:00 WIB and CANCELLED
-// on 30 November 2026. SALE_START / SALE_START_LABEL were removed with
-// the countdown on 30 Nov 2026 (Task 1, Founder Directive #1) — no date
-// is shown anywhere on this page anymore.
-
-// Curve constants — immutable in KongSale.sol, mirrored here so the page
-// can show the cancelled V1 plan without extra RPC calls. Display only:
-// no shares can be bought at these prices anymore.
-export const MAX_SHARES = 10_000;
-
-// Tier metadata. priceUsdt / tokensPerShare / referralPerShare are DISPLAY
-// values in whole USDT / KONG (not raw units). Ranges and artwork match
-// KongSale.sol exactly, and the prices match the deployed v3 contract
-// (TIER1_PRICE = 1e18 = 1 USDT at 18 decimals, verified on-chain).
-export const TIERS = [
-  {
-    tier: 1,
-    name: "Tier 1 — Gold",
-    range: "Shares 1–2,500",
-    firstShare: 1,
-    lastShare: 2500,
-    priceUsdt: "1",
-    tokensPerShare: 60_000,
-    referralPerShare: 1_800,
-    image: "https://zainumq.github.io/kong/kong-pass-tier1.jpg",
-    color: "#d4af37",
-  },
-  {
-    tier: 2,
-    name: "Tier 2 — Silver",
-    range: "Shares 2,501–6,000",
-    firstShare: 2501,
-    lastShare: 6000,
-    priceUsdt: "1.5",
-    tokensPerShare: 50_000,
-    referralPerShare: 1_500,
-    image: "https://zainumq.github.io/kong/kong-pass-tier2.jpg",
-    color: "#9fb3c8",
-  },
-  {
-    tier: 3,
-    name: "Tier 3 — Bronze",
-    range: "Shares 6,001–10,000",
-    firstShare: 6001,
-    lastShare: 10_000,
-    priceUsdt: "2",
-    tokensPerShare: 40_000,
-    referralPerShare: 1_200,
-    image: "https://zainumq.github.io/kong/kong-pass-tier3.jpg",
-    color: "#cd7f32",
-  },
+// Agent ID registry ABI — balanceOf only (totalSupply() reverts).
+export const AGENT_ID_ABI = [
+  "function balanceOf(address owner) view returns (uint256)",
 ];
 
-// Minimal KongSale ABI — VIEW functions only (read-only archive page).
-// The write functions (mintPass, graduate, claim, claimMany,
-// claimReferral, refund, refundMany) and the PassMinted event were REMOVED
-// on 30 Nov 2026 (Task 1, Founder Directive #1) so this frontend cannot
-// construct a V1 write. Signatures verified against src/KongSale.sol
-// (v3, with referral).
-export const KONG_SALE_ABI = [
-  // Sale state views (archive display only)
-  "function sharesSold() view returns (uint256)",
-  "function totalRaised() view returns (uint256)",
-  "function priceOfShare(uint256 shareNumber) view returns (uint256)",
-];
-// KONG_PASS_ABI removed 30 Nov 2026 (Task 1): no pass reads/writes remain on this page.
-// ERC20_ABI removed 30 Nov 2026 (Task 1): no USDT/KONG balance or approve reads remain on this page.
-// AGENT_ID_ABI removed 30 Nov 2026 (Task 1): the Agent ID check left with the mint section. AGENT_ID_ADDRESS is kept for the footer link only.
 // AgentQuest — the free soulbound badge collection for Agent ID holders
 // (kingkoung.ai's Binance Agent ID Hackathon entry). Badge holders get
-// three benefits in the $KONG sale (see docs/agentquest-kong-benefit-plan.md):
-// a 10M KONG holder airdrop, a +20% buyer bonus, and 48h early access.
-// Contract: 0x26ad277193ff31bd086a47bf7b1d25a93573c989 (BSC, verified).
+// post-graduation Merkle-claim benefits in KONG V2 (see the AgentQuest
+// section of index.html): a 10M KONG holder airdrop, a +20% bonus on
+// claimed KONG, and a 5M KONG streak pool. There is NO early access and
+// NO sale-time discount in V2 — the sale opens for everyone at the same
+// time. Contract: 0x26ad277193ff31bd086a47bf7b1d25a93573c989 (BSC, verified).
 export const AGENTQUEST_ADDRESS = "0x26ad277193ff31bd086a47bf7b1d25a93573c989";
 export const AGENTQUEST_URL = "https://zainumq.github.io/agentquest";
 
@@ -167,6 +242,5 @@ export const AGENTQUEST_QUESTS = [
   { quest: 3, name: "Collector III" },
 ];
 
-// PASS_SCAN_CAP removed 30 Nov 2026 (Task 1): the ownerOf pass scan left with the claim/refund sections.
 // How often the sale status panel refreshes from the chain (ms).
 export const SALE_POLL_MS = 30_000;

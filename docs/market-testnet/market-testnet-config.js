@@ -110,7 +110,7 @@ export const MARKET_FEE_BPS = 100;
 // Chainlink BNB/USD). Nilai dalam desimal manusia; parseUnits(value, 18).
 export const TIER_FLOORS = {
   1: { usdt: "1" },
-  2: { usdt: "1.5" },
+  2: { usdt: "1.75" },
   3: { usdt: "2" },
 };
 

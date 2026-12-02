@@ -17,7 +17,10 @@
 // KONDISI SAAT INI: kontrak market BELUM di-deploy (MARKET_ADDRESS masih
 // zero address di market-config.js). Dalam kondisi itu halaman menampilkan
 // pesan "Marketplace belum dibuka" dan melewati semua pemanggilan kontrak
-// market — tidak ada error mentah.
+// market — tidak ada error mentah. Sale KONG V2 SUDAH di-deploy 2 Des 2026
+// dan buka 3 Des 2026 00:00 WIB; status sale di halaman ini dibaca live
+// dari KongSaleV2 (sharesSold / totalRaised), tapi fase halaman sengaja
+// tetap statis sampai kontrak market di-deploy (lihat SALE_DEPRECATED).
 
 import { ethers } from "https://cdn.jsdelivr.net/npm/ethers@6.13.5/+esm";
 import {
@@ -103,9 +106,11 @@ let usdtDecimals = 18;
 // USDT-nya), jadi tidak ada lagi konversi kurs BNB/USDT.
 const priceToUsdt = (price) => Number(ethers.formatUnits(price, 18));
 
-// Status sale (dibaca live dari KongSale — sama seperti halaman sale).
-// Hanya sharesSold / totalRaised yang dipakai: fase sale V1 deprecated
-// dan tidak ada lagi countdown, klaim, atau refund di halaman ini.
+// Status sale (dibaca live dari KongSaleV2 — sama seperti halaman sale).
+// Hanya sharesSold / totalRaised yang dipakai di sini; fase halaman sengaja
+// statis ("deprecated") sampai kontrak market di-deploy — lihat
+// SALE_DEPRECATED di bawah. Countdown dan kartu refund menampilkan teks
+// status V2 (buka 3 Des 2026 00:00 WIB; refund 2–16 Jan 2027).
 const sale = {
   sharesSold: null,
   totalRaised: null,
@@ -402,9 +407,14 @@ async function refreshSaleState() {
   renderSaleStatus();
 }
 
-// SALE DEPRECATED — 30 Nov 2026, founder decision (KONG V2).
-// The v1 sale contract is deprecated and the 1 Dec 2026 launch is
-// cancelled. The market page has exactly one phase now: deprecated.
+// FASE HALAMAN STATIS — keputusan founder 30 Nov 2026, masih berlaku.
+// Halaman market hanya punya satu fase ("deprecated") sampai kontrak market
+// di-deploy: tidak ada countdown live dan tidak ada klaim/refund di halaman
+// ini. Sale V1 (30 Nov 2026) deprecated — V1 sempat menjual 6 pass (6 USDT).
+// Sale KONG V2 di-deploy 2 Des 2026 dan buka 3 Des 2026 00:00 WIB; status
+// sale (sharesSold / totalRaised) tetap dibaca live dari KongSaleV2.
+// Menghubungkan fase halaman ke status sale V2 live (countdown, refund)
+// adalah perubahan logika — butuh keputusan founder, JANGAN diubah di sini.
 const SALE_DEPRECATED = true;
 
 function salePhase() {
@@ -420,8 +430,8 @@ function renderSaleStatus() {
   };
   setPill(pill, phases[phase][0], phases[phase][1]);
 
-  // V1 (deprecated) — historical archive. No countdown: the 1 December
-  // 2026 launch is cancelled and no sale is running.
+  // Fase statis (lihat SALE_DEPRECATED): tidak ada countdown live —
+  // teks status V2 (buka 3 Des 2026 00:00 WIB) berasal dari i18n.
   const label = $("countdown-label");
   const note = $("countdown-note");
   label.textContent = t("countdownLabelDeprecated");
@@ -443,19 +453,20 @@ function renderSaleStatus() {
     });
   }
 
-  // Kartu jendela refund — V1 deprecated: tidak ada jendela refund,
-  // karena sale V1 tidak pernah berjalan dan tidak ada pass yang bisa
-  // di-refund.
+  // Kartu jendela refund — fase statis: teks V2 (refund 2–16 Jan 2027)
+  // berasal dari i18n; countdown refund "—" sampai ada countdown live.
   $("refund-label").textContent = t("refundLabel");
   $("refund-note").textContent = t("refundNoteDeprecated");
   tickCountdown();
 }
 
 // formatDuration dihapus 30 Nov 2026 (Task 1): tidak ada lagi countdown
-// di halaman ini — sale V1 deprecated, teks status statis.
+// live di halaman ini — fase statis sampai kontrak market di-deploy
+// (lihat SALE_DEPRECATED); teks status berasal dari i18n.
 
 function tickCountdown() {
-  // V1 (deprecated): no countdown runs on this page. Static archive text.
+  // Fase statis: tidak ada countdown live di halaman ini. Teks status V2
+  // berasal dari i18n (countdownDeprecated / refund statis "—").
   $("countdown").textContent = t("countdownDeprecated");
   $("refund-countdown").textContent = "—";
 }
@@ -1942,8 +1953,8 @@ async function init() {
     applyStaticI18n();
     // Render ulang semua konten dinamis dalam bahasa baru. (Riwayat
     // tx-status / error-banner sengaja dibiarkan — itu log transaksi,
-    // bukan teks antarmuka. renderSaleStatus merender ulang status
-    // arsip V1 di akhir.)
+    // bukan teks antarmuka. renderSaleStatus merender ulang teks status
+    // statis di akhir.)
     updateWalletUI();
     renderStaticInfo();
     renderSaleStatus();
@@ -1959,7 +1970,8 @@ async function init() {
   await refreshSaleState();
   await loadListings();
   setInterval(refreshSaleState, SALE_POLL_MS);
-  // (Tidak ada lagi interval countdown: sale V1 deprecated, teks status statis.)
+  // (Tidak ada lagi interval countdown: fase statis sampai kontrak market
+  // di-deploy — lihat SALE_DEPRECATED; teks status berasal dari i18n.)
 
   // Reconnect diam-diam bila wallet sudah pernah diotorisasi (tanpa prompt).
   if (window.ethereum) {
